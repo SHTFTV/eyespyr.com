@@ -28,6 +28,8 @@ export const Route = createFileRoute("/sitemap.xml")({
         const BASE_URL = originFromRequest();
 
         const entries: SitemapEntry[] = [
+          { path: "/beta-interest", changefreq: "monthly", priority: "0.8" },
+          { path: "/journal/check-business-social-profiles-project-evidence/" },
           { path: "/business-review", changefreq: "monthly", priority: "0.8" },
           { path: "/businesses/full-flow-hydraulics/", changefreq: "monthly", priority: "0.8" },
           { path: "/journal/contractor-liability-insurance-renewal-record/" },

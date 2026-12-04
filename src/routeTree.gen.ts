@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as BetaInterestRouteImport } from './routes/beta-interest'
 import { Route as BusinessReviewRouteImport } from './routes/business-review'
 import { Route as EyespyrRouteImport } from './routes/eyespyr'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
@@ -38,6 +39,11 @@ const IndexRoute = IndexRouteImport.update({
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BetaInterestRoute = BetaInterestRouteImport.update({
+  id: '/beta-interest',
+  path: '/beta-interest',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BusinessReviewRoute = BusinessReviewRouteImport.update({
@@ -134,6 +140,7 @@ const ApiPublicSeoCheckRoute = ApiPublicSeoCheckRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/beta-interest': typeof BetaInterestRoute
   '/business-review': typeof BusinessReviewRoute
   '/eyespyr': typeof EyespyrRoute
   '/how-it-works': typeof HowItWorksRoute
@@ -156,6 +163,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/beta-interest': typeof BetaInterestRoute
   '/business-review': typeof BusinessReviewRoute
   '/eyespyr': typeof EyespyrRoute
   '/how-it-works': typeof HowItWorksRoute
@@ -179,6 +187,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/beta-interest': typeof BetaInterestRoute
   '/business-review': typeof BusinessReviewRoute
   '/eyespyr': typeof EyespyrRoute
   '/how-it-works': typeof HowItWorksRoute
@@ -203,6 +212,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/admin'
+    | '/beta-interest'
     | '/business-review'
     | '/eyespyr'
     | '/how-it-works'
@@ -225,6 +235,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/admin'
+    | '/beta-interest'
     | '/business-review'
     | '/eyespyr'
     | '/how-it-works'
@@ -247,6 +258,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/admin'
+    | '/beta-interest'
     | '/business-review'
     | '/eyespyr'
     | '/how-it-works'
@@ -270,6 +282,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
+  BetaInterestRoute: typeof BetaInterestRoute
   BusinessReviewRoute: typeof BusinessReviewRoute
   EyespyrRoute: typeof EyespyrRoute
   HowItWorksRoute: typeof HowItWorksRoute
@@ -304,6 +317,13 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/beta-interest': {
+      id: '/beta-interest'
+      path: '/beta-interest'
+      fullPath: '/beta-interest'
+      preLoaderRoute: typeof BetaInterestRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/business-review': {
@@ -438,6 +458,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
+  BetaInterestRoute: BetaInterestRoute,
   BusinessReviewRoute: BusinessReviewRoute,
   EyespyrRoute: EyespyrRoute,
   HowItWorksRoute: HowItWorksRoute,
