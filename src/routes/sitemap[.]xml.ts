@@ -30,6 +30,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         const entries: SitemapEntry[] = [
           { path: "/business-review", changefreq: "monthly", priority: "0.8" },
           { path: "/businesses/full-flow-hydraulics/", changefreq: "monthly", priority: "0.8" },
+          { path: "/journal/contractor-liability-insurance-renewal-record/" },
           { path: "/journal/business-name-and-source-records/" },
           { path: "/journal/why-evidence-needs-a-date/" },
           { path: "/journal/read-different-signals-separately/" },
