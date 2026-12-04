@@ -6,7 +6,7 @@ import json
 import re
 import shutil
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
@@ -125,7 +125,7 @@ def collect_article(row, ready_dir):
     }, source_image
 
 
-def report(repo, queue_path, ready_dir, now, write):
+def report(repo, queue_path, ready_dir, now, write, last_live_at=None):
     rows = read_queue(queue_path)
     ledger_path = repo / LEDGER
     ledger = read_json(ledger_path)
@@ -149,6 +149,18 @@ def report(repo, queue_path, ready_dir, now, write):
     }
     if any(post.get("releaseHour") == release_hour for post in ledger):
         return {**result, "status": "hour-already-staged"}
+    if ledger:
+        if last_live_at is None:
+            return {**result, "status": "awaiting-latest-production-proof"}
+        if last_live_at.tzinfo is None or last_live_at > now:
+            raise ValueError("Latest verified production timestamp must be a past timezone-aware instant")
+        next_release = last_live_at + timedelta(hours=1)
+        if now < next_release:
+            return {
+                **result,
+                "status": "one-hour-production-cooldown",
+                "nextReleaseAt": next_release.astimezone(timezone.utc).isoformat(),
+            }
 
     for row in rows:
         slug = row["slug"]
@@ -198,9 +210,11 @@ def main():
     parser.add_argument("--queue", required=True, type=Path)
     parser.add_argument("--ready", required=True, type=Path)
     parser.add_argument("--write", action="store_true")
+    parser.add_argument("--last-live-at", help="Exact previous campaign Vercel ready timestamp, ISO 8601")
     args = parser.parse_args()
     try:
-        result = report(args.repo, args.queue, args.ready, datetime.now(timezone.utc), args.write)
+        last_live = datetime.fromisoformat(args.last_live_at.replace("Z", "+00:00")) if args.last_live_at else None
+        result = report(args.repo, args.queue, args.ready, datetime.now(timezone.utc), args.write, last_live)
     except (ValueError, OSError, TypeError) as exc:
         print(json.dumps({"status": "invalid-queue-or-checkout", "error": str(exc)}))
         sys.exit(1)
