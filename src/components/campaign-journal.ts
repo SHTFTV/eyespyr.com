@@ -1,0 +1,18 @@
+import entries from "./campaign-journal.json";
+
+interface CampaignArticle {
+  slug: string;
+  title: string;
+  description: string;
+  date: string;
+  image: string;
+  shareImage: string;
+  imageAlt: string;
+  imageCredit: string;
+  sections: string[][];
+  faq: { question: string; answer: string }[];
+  sources: { title: string; url: string }[];
+}
+
+const campaignJournal: CampaignArticle[] = entries;
+export default campaignJournal;
