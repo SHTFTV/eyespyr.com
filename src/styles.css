@@ -412,3 +412,34 @@ footer a:hover { color: var(--acid); }
 @media (prefers-reduced-motion: reduce) {
   .acid-btn, .ghost-btn, .eye-actions a { transition: none; }
 }
+
+.eye-talc {
+  display: grid; grid-template-columns: 1fr 1.15fr; align-items: center;
+  gap: clamp(1rem, 4vw, 3.5rem); margin: clamp(2rem, 5vw, 4rem) var(--page-edge) 0;
+  padding: clamp(1.15rem, 4vw, 3rem);
+  background: #151e18; border: 1px solid var(--border); border-radius: .85rem;
+}
+.eye-talc h2 { margin: .75rem 0; font-size: clamp(2rem, 4.2vw, 3.7rem); font-weight: 750; line-height: 1.06; letter-spacing: -.05em; }
+.eye-talc p:not(.eye-kicker) { max-width: 38ch; margin-bottom: 1.15rem; color: var(--muted-foreground); }
+.eye-talc img { width: 100%; height: auto; border-radius: .5rem; }
+.eye-beta-card {
+  position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: calc(1rem + env(safe-area-inset-bottom));
+  z-index: 45; width: min(21rem, calc(100% - 2rem)); padding: .8rem 3.2rem .8rem 1rem;
+  background: #14221a; border: 1px solid #4d6c53; border-radius: .75rem; box-shadow: 0 12px 30px #0008;
+}
+.eye-beta-card > p { margin: .2rem 0 0; color: var(--foreground); font-weight: 750; }
+.eye-beta-card > a { display: inline-flex; align-items: center; gap: .3rem; min-height: 38px; color: var(--acid); font-size: .88rem; font-weight: 650; text-decoration: underline; text-underline-offset: .2em; }
+.eye-beta-dismiss { position: absolute; top: .15rem; right: .15rem; display: grid; place-items: center; width: 44px; height: 44px; border-radius: .5rem; cursor: pointer; }
+.eye-beta-dismiss:hover { background: #ffffff14; }
+.eye-beta-badge { display: inline-flex; align-items: center; gap: .35rem; color: var(--acid); font: 750 .73rem/1.2 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
+.eye-beta-badge span { width: .48rem; height: .48rem; background: currentColor; border-radius: 50%; }
+@media (prefers-reduced-motion: no-preference) {
+  .eye-beta-badge span { animation: eye-beta-beacon 2.4s ease-in-out 3; }
+}
+@keyframes eye-beta-beacon {
+  0%, 100% { opacity: .5; box-shadow: 0 0 0 0 transparent; }
+  50% { opacity: 1; box-shadow: 0 0 0 4px #79ca773a; }
+}
+@media (max-width: 47rem) {
+  .eye-talc { grid-template-columns: 1fr; }
+}

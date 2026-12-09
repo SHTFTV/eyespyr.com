@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Award, BriefcaseBusiness, Building2, FileCheck2, Pause, Play, RotateCcw } from "lucide-react";
-import { useRef, useState } from "react";
+import { Award, BriefcaseBusiness, Building2, FileCheck2, Pause, Play, RotateCcw, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { EvidenceBands } from "@/components/EvidenceBands";
 import { evidenceHead } from "@/components/EvidencePage";
 import { SiteLayout } from "@/components/SiteLayout";
@@ -83,10 +83,46 @@ function HomeHero() {
   );
 }
 
+const betaDismissKey = "eyespyr-beta-card-dismissed";
+
+function BetaCard() {
+  const [visible, setVisible] = useState(true);
+  useEffect(() => {
+    try {
+      setVisible(sessionStorage.getItem(betaDismissKey) !== "1");
+    } catch {
+      // Dismissal still works for this page if storage is unavailable.
+    }
+  }, []);
+
+  function dismiss() {
+    setVisible(false);
+    try {
+      sessionStorage.setItem(betaDismissKey, "1");
+    } catch {
+      // The current page is already updated.
+    }
+  }
+
+  if (!visible) return null;
+
+  return (
+    <aside className="eye-beta-card" aria-label="EyeSpyR beta invitation">
+      <button type="button" className="eye-beta-dismiss" aria-label="Dismiss beta invitation" onClick={dismiss}>
+        <X size={19} aria-hidden="true" />
+      </button>
+      <span className="eye-beta-badge"><span aria-hidden="true" />Beta</span>
+      <p>Join the EyeSpyR beta</p>
+      <Link to="/beta-interest">Tell us about your business <span aria-hidden="true">↗</span></Link>
+    </aside>
+  );
+}
+
 function Home() {
   return (
     <SiteLayout>
       <HomeHero />
+      <BetaCard />
       <section className="eye-evidence">
         <div className="eye-section-head">
           <div><p className="eye-kicker">Start with the record</p><h2>Make the important<br />details checkable.</h2></div>
@@ -119,6 +155,16 @@ function Home() {
         <Link to="/network">Explore industries</Link>
       </section>
       <EvidenceBands ids={["protection", "brand"]} />
+      <section className="eye-talc" aria-labelledby="eye-talc-heading">
+        <div>
+          <p className="eye-kicker">TALC.tv</p>
+          <h2 id="eye-talc-heading">Spread your message.</h2>
+          <p>Bring TALC a real project, photos, video and the story behind the work. Explore where to share it with audiences interested in what you do.</p>
+          <a className="acid-btn" href="https://talc.tv/">Explore TALC.tv</a>
+        </div>
+        <img src="https://talc.tv/markett/editorial-workshop-v2.webp" width="1536" height="864"
+          alt="TALC illustration of a film crew documenting a craftsperson’s workshop." loading="lazy" />
+      </section>
       <section className="eye-close">
         <img src="/brand/eyespyr-mark.webp" width="80" height="80" alt="" loading="lazy" />
         <div><p className="eye-kicker">Start with what you can support</p><h2>Put your business on a firmer foundation.</h2><p>Choose your industry and prepare the evidence that matters.</p></div>
