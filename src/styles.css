@@ -434,11 +434,11 @@ footer a:hover { color: var(--acid); }
 .eye-beta-badge { display: inline-flex; align-items: center; gap: .35rem; color: var(--acid); font: 750 .73rem/1.2 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
 .eye-beta-badge span { width: .48rem; height: .48rem; background: currentColor; border-radius: 50%; }
 @media (prefers-reduced-motion: no-preference) {
-  .eye-beta-badge span { animation: eye-beta-beacon 2.4s ease-in-out 3; }
+  .eye-beta-badge { animation: eye-beta-label-flash 2.4s ease-in-out infinite; }
 }
-@keyframes eye-beta-beacon {
-  0%, 100% { opacity: .5; box-shadow: 0 0 0 0 transparent; }
-  50% { opacity: 1; box-shadow: 0 0 0 4px #79ca773a; }
+@keyframes eye-beta-label-flash {
+  0%, 24%, 100% { opacity: 1; }
+  55%, 68% { opacity: .38; }
 }
 @media (max-width: 47rem) {
   .eye-talc { grid-template-columns: 1fr; }
