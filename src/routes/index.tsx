@@ -64,7 +64,7 @@ function HomeHero() {
           </video>
           <img className="eye-lens" src="/brand/eyespyr-lens.webp" width="680" height="590"
             alt="" fetchPriority="high" />
-          <figcaption>Illustrated EyeSpyR brand sequence. A visual explanation of evidence, not a completed business verification.</figcaption>
+          <figcaption>Illustrated EyeSpyR brand sequence.<span className="hidden sm:inline"> A visual explanation of evidence, not a completed business verification.</span></figcaption>
           <button type="button" aria-label={playing ? "Pause evidence animation" : "Play evidence animation"}
             onClick={() => playing ? film.current?.pause() : void film.current?.play().catch(() => {})}>
             {playing ? <Pause size={15} aria-hidden="true" /> : <Play size={15} aria-hidden="true" />}

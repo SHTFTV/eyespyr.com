@@ -214,8 +214,8 @@ footer a:hover { color: var(--acid); }
 .eye-home-hero { background: var(--background); border-bottom: 1px solid var(--border); }
 .eye-hero-stage { display: grid; grid-template-columns: 53% 47%; position: relative; overflow: hidden; }
 .eye-hero-copy {
-  position: relative; z-index: 1; align-self: center; width: 100%; max-width: 52rem; margin-left: auto;
-  padding: clamp(3.5rem, 5.8vw, 6.25rem) 1.2rem clamp(3rem, 5.2vw, 5.75rem) var(--gutter);
+  position: relative; z-index: 1; align-self: center; width: 100%;
+  padding: clamp(3.5rem, 5.8vw, 6.25rem) 1.2rem clamp(3rem, 5.2vw, 5.75rem) var(--page-edge);
 }
 .eye-hero-copy h1 {
   max-width: 10.8em; margin: 1.4rem 0;
@@ -355,15 +355,15 @@ footer a:hover { color: var(--acid); }
 @media (max-width: 47rem) {
   .eye-wordmark { width: 8.75rem; }
   .eye-hero-stage, .eye-section-head, .eye-page-hero, .eye-aeo, .eye-industries > div, .eye-info-grid { grid-template-columns: 1fr; }
-  .eye-hero-copy { padding: 2.75rem var(--gutter) 1.2rem; max-width: none; }
-  .eye-hero-copy h1 { font-size: clamp(2.8rem, 10vw, 4.5rem); margin: 1.1rem 0; text-wrap: initial; }
+  .eye-hero-copy { padding: 1.7rem var(--gutter) 2rem; }
+  .eye-hero-copy h1 { font-size: clamp(2.45rem, 9.6vw, 4.35rem); margin: .85rem 0 1rem; }
   .eye-intro { font-size: 1.05rem; }
-  .eye-film { height: clamp(14rem, 55vw, 21rem); }
-  .eye-film video { object-position: 50% 66%; opacity: .65; }
-  .eye-film::after { background: linear-gradient(180deg, var(--background), transparent 24%, transparent 61%, #0b0e0d); }
-  .eye-lens { height: 94%; max-height: none; width: auto; }
-  .eye-film figcaption { left: var(--gutter); max-width: 29rem; }
-  .eye-film figcaption, .eye-film button { bottom: .8rem; }
+  .eye-film { grid-row: 1; height: clamp(10.5rem, 39vw, 16rem); }
+  .eye-film video { object-position: 50% 66%; opacity: .6; }
+  .eye-film::after { background: linear-gradient(90deg, #0b0e0dc9, transparent 72%), linear-gradient(0deg, var(--background), transparent 30%); }
+  .eye-lens { height: 99%; max-height: none; width: auto; }
+  .eye-film figcaption { left: var(--gutter); right: auto; bottom: 3.5rem; max-width: 42%; color: #e0e5e1; }
+  .eye-film button { left: var(--gutter); right: auto; bottom: .5rem; }
   .eye-position { gap: .65rem 1rem; padding-block: 1rem; }
   .eye-position p { width: 100%; }
   .eye-position span { font-size: .8rem; padding-left: .55rem; }
