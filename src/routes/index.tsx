@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Award, BriefcaseBusiness, Building2, FileCheck2, Pause, Play } from "lucide-react";
+import { Award, BriefcaseBusiness, Building2, FileCheck2, Pause, Play, RotateCcw } from "lucide-react";
 import { useRef, useState } from "react";
 import { EvidenceBands } from "@/components/EvidenceBands";
 import { evidenceHead } from "@/components/EvidencePage";
@@ -33,6 +33,7 @@ const profile = [
 function HomeHero() {
   const film = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
+  const [logoReplay, setLogoReplay] = useState(0);
 
 
   return (
@@ -53,14 +54,28 @@ function HomeHero() {
             aria-hidden="true" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}>
             <source src="/markett/hero-v1.mp4" type="video/mp4" />
           </video>
-          <img className="eye-hero-artwork" src="/brand/eyespyr-banner.webp" width="1630" height="656"
-            alt="Original EyeSPYR wordmark in green and white with a brass magnifier." fetchPriority="high" />
-          <figcaption>EyeSPYR brand film</figcaption>
-          <button type="button" aria-label={playing ? "Pause evidence animation" : "Play evidence animation"}
-            onClick={() => playing ? film.current?.pause() : void film.current?.play().catch(() => {})}>
-            {playing ? <Pause size={15} aria-hidden="true" /> : <Play size={15} aria-hidden="true" />}
-            {playing ? "Pause" : "Play"}
-          </button>
+          <div className="eye-logo-motion" key={logoReplay}>
+            <img className="eye-hero-artwork" src="/brand/eyespyr-banner.webp" width="1630" height="656"
+              alt="EyeSpyR in green and white, with a brass magnifying glass." fetchPriority="high" />
+            <span className="eye-logo-lens" aria-hidden="true" />
+            <span className="eye-logo-glint" aria-hidden="true" />
+          </div>
+          <figcaption>EyeSpyR brand film</figcaption>
+          <div className="eye-film-controls">
+            <button type="button" className="eye-logo-replay" aria-label="Replay EyeSpyR logo animation"
+              onClick={() => {
+                film.current?.pause();
+                setLogoReplay((replay) => replay + 1);
+              }}>
+              <RotateCcw size={15} aria-hidden="true" />
+              <span>Replay logo</span>
+            </button>
+            <button type="button" aria-label={playing ? "Pause evidence animation" : "Play evidence animation"}
+              onClick={() => playing ? film.current?.pause() : void film.current?.play().catch(() => {})}>
+              {playing ? <Pause size={15} aria-hidden="true" /> : <Play size={15} aria-hidden="true" />}
+              {playing ? "Pause" : "Play film"}
+            </button>
+          </div>
         </figure>
       </div>
 
