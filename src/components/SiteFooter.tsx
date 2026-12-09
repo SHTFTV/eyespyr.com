@@ -6,7 +6,7 @@ export function SiteFooter() {
     <footer className="mt-24 border-t border-border/60 bg-[color:var(--surface)]/40">
       <div className="mx-auto grid max-w-7xl gap-8 px-5 py-12 sm:grid-cols-[1.4fr_1fr_1fr_1fr] sm:px-8">
         <div>
-          <Wordmark className="text-2xl" />
+          <Link to="/" aria-label="EyeSpyR home"><Wordmark /></Link>
           <p className="mt-3 max-w-sm text-sm text-muted-foreground">
             Standalone business registration and credential checks, with evidence-led profiles for AEO. Contractors first, with a framework for every profession.
           </p>

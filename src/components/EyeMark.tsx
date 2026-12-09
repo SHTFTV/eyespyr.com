@@ -71,21 +71,7 @@ export function EyeMark({ size = 96, score = 4.8, className }: Props) {
   );
 }
 
-// Small wordmark: EyeSpyR
-export function Wordmark({ className = "" }: { className?: string }) {
-  return (
-    <span
-      className={`font-display font-black tracking-tight ${className}`}
-      style={{ letterSpacing: "-0.02em" }}
-    >
-      <span className="text-[color:var(--acid)]">Eye</span>
-      <span>Spy</span>
-      <sup
-        className="ml-0.5 inline-flex h-[1.1em] w-[1.1em] items-center justify-center rounded-full border text-[0.55em] font-bold"
-        style={{ borderColor: "var(--acid)", color: "var(--acid)" }}
-      >
-        R
-      </sup>
-    </span>
-  );
+export function Wordmark() {
+  return <img className="eye-wordmark" src="/brand/eyespyr-wordmark.webp"
+    width="560" height="108" alt="EyeSpyR" />;
 }

@@ -80,7 +80,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@eyespyr" },
-      { name: "theme-color", content: "#c8ff00" },
+      { name: "theme-color", content: "#0b0e0d" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
