@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Award, BriefcaseBusiness, Building2, FileCheck2, Pause, Play } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { EvidenceBands } from "@/components/EvidenceBands";
 import { evidenceHead } from "@/components/EvidencePage";
 import { SiteLayout } from "@/components/SiteLayout";
@@ -33,38 +33,29 @@ const profile = [
 function HomeHero() {
   const film = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
-  useEffect(() => {
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => {
-      if (motion.matches) film.current?.pause();
-      else void film.current?.play().catch(() => {});
-    };
-    sync();
-    motion.addEventListener("change", sync);
-    return () => motion.removeEventListener("change", sync);
-  }, []);
+
 
   return (
     <section className="eye-home-hero" aria-labelledby="home-title">
       <div className="eye-hero-stage">
         <div className="eye-hero-copy">
           <p className="eye-kicker">Business identity · Checkable expertise</p>
-          <h1 id="home-title">Your source of truth for business <em>verification.</em></h1>
-          <p className="eye-intro">Registration, credentials and the evidence behind your expertise. Built for contractors first. Designed for every profession.</p>
+          <h1 id="home-title">Business verification starts with <em>evidence.</em></h1>
+          <p className="eye-intro">Bring business registration, licences, insurance and professional credentials into one clear record. Know what was checked, when and by whom.</p>
           <div className="eye-actions">
             <Link to="/verify-business">Prepare your business checklist</Link>
             <Link to="/beta-interest">Ask about the beta</Link>
           </div>
           <p className="eye-availability">We’re reviewing beta interest from a small group of operating businesses. Industry checklists are available now.</p>
         </div>
-        <figure className="eye-film">
+        <figure className="eye-film" data-playing={playing}>
           <video ref={film} muted loop playsInline preload="metadata" poster="/markett/hero-v1.webp"
             aria-hidden="true" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}>
             <source src="/markett/hero-v1.mp4" type="video/mp4" />
           </video>
-          <img className="eye-lens" src="/brand/eyespyr-lens.webp" width="680" height="590"
-            alt="" fetchPriority="high" />
-          <figcaption>Illustrated EyeSpyR brand sequence.<span className="hidden sm:inline"> A visual explanation of evidence, not a completed business verification.</span></figcaption>
+          <img className="eye-hero-artwork" src="/brand/eyespyr-banner.webp" width="1630" height="656"
+            alt="Original EyeSPYR wordmark in green and white with a brass magnifier." fetchPriority="high" />
+          <figcaption>EyeSPYR brand film</figcaption>
           <button type="button" aria-label={playing ? "Pause evidence animation" : "Play evidence animation"}
             onClick={() => playing ? film.current?.pause() : void film.current?.play().catch(() => {})}>
             {playing ? <Pause size={15} aria-hidden="true" /> : <Play size={15} aria-hidden="true" />}
@@ -72,10 +63,7 @@ function HomeHero() {
           </button>
         </figure>
       </div>
-      <div className="eye-position">
-        <p>One business. Its own evidence.</p>
-        <span>Standalone registration &amp; credential checks</span><span>Contractors first</span><span>Source-led AEO</span>
-      </div>
+
     </section>
   );
 }
