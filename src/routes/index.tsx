@@ -1,3 +1,4 @@
+import { JournalCarousel } from "@/components/JournalCarousel";
 import { FiveEyesFloat } from "@/components/FiveEyesFloat";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Award, BriefcaseBusiness, Building2, FileCheck2, Pause, Play, RotateCcw } from "lucide-react";
@@ -124,6 +125,7 @@ function Home() {
         <Link to="/network">Explore industries</Link>
       </section>
       <EvidenceBands ids={["brand"]} />
+      <JournalCarousel />
       <section className="eye-talc" aria-labelledby="eye-talc-heading">
         <div>
           <p className="eye-kicker">TALC.tv</p>

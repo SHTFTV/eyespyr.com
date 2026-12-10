@@ -554,3 +554,103 @@ footer a:hover { color: var(--acid); }
 .eye-legacy-index {
   columns: 2 16rem;
 }
+
+.eye-journal {
+  width: 100%;
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding: clamp(2.5rem, 5vw, 5rem) var(--gutter);
+}
+
+.eye-journal__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.eye-journal__header h2 {
+  flex: 1 1 20rem;
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -.04em;
+}
+
+.eye-journal__header a { color: var(--acid); text-decoration: underline; }
+
+.eye-journal__controls { display: flex; gap: .5rem; }
+
+.eye-journal__controls button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--border);
+  border-radius: .5rem;
+  color: var(--foreground);
+  background: var(--card);
+  cursor: pointer;
+}
+
+.eye-journal__controls button:disabled { opacity: .42; cursor: default; }
+
+.eye-journal__track {
+  --journal-gap: 1rem;
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 3 * var(--journal-gap)) / 4);
+  gap: var(--journal-gap);
+  overflow-x: auto;
+  padding-bottom: .5rem;
+  scroll-snap-type: x mandatory;
+}
+
+.eye-journal__card {
+  scroll-snap-align: start;
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: .6rem;
+  background: var(--card);
+}
+
+.eye-journal__card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.eye-journal__card time {
+  display: block;
+  padding: 1rem 1rem .45rem;
+  color: var(--muted-foreground);
+  font-size: .78rem;
+}
+
+.eye-journal__card h3 {
+  padding: 0 1rem .45rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.eye-journal__card p {
+  padding: 0 1rem 1.15rem;
+  color: var(--muted-foreground);
+  font-size: .92rem;
+  line-height: 1.5;
+}
+
+.eye-journal__card:hover h3 { color: var(--acid); }
+.eye-journal :is(a, button, [tabindex]):focus-visible { outline: 2px solid var(--acid); outline-offset: -2px; }
+
+@media (max-width: 62rem) {
+  .eye-journal__track { grid-auto-columns: calc((100% - var(--journal-gap)) / 2); }
+}
+
+@media (max-width: 34rem) {
+  .eye-journal__track { grid-auto-columns: 100%; }
+}
