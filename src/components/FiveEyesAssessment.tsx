@@ -135,6 +135,19 @@ export function FiveEyesAssessment() {
           are pending. If every required check in that lens is still pending, that eye stays
           empty. An unchecked licence leaves its status unknown.
         </p>
+        <h3>When a credential may not apply</h3>
+        <p>
+          Take a fictional home-based soap maker who sells at festivals. A market vendor
+          listing, dated social posts and customer reviews can help show where they sold,
+          what they made and how long they have been operating.
+        </p>
+        <p>
+          If a trade credential appears irrelevant, mark it <strong>Not applicable — please
+          review</strong> and record why. Check any applicable business, market and product
+          requirements separately. Social proof stays with experience and track record, and
+          an inapplicable item is separate from a pending check. For contractors and other
+          regulated work, keep the relevant licence and coverage checks in view.
+        </p>
         <h3>Eye spy a pin. Who checked the paperwork?</h3>
         <p>
           A business can appear on Google Maps without showing Google a business licence.

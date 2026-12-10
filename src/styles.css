@@ -487,8 +487,9 @@ footer a:hover { color: var(--acid); }
 }
 
 .eye-coverage__lens[data-half="true"] {
-  border-color: #7e7661;
+  border-color: #ad9871;
   border-style: dashed;
+  color: #b3c4ac;
 }
 
 .eye-coverage__active {
@@ -520,6 +521,16 @@ footer a:hover { color: var(--acid); }
 
 .eye-coverage__lens[data-half="true"] .eye-coverage__active circle {
   stroke: #ffd47d;
+}
+
+.eye-five-float .eye-coverage__icons {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 2.72rem));
+  gap: clamp(.24rem, 1.6vw, .38rem);
+}
+
+.eye-five-float .eye-coverage__lens {
+  width: 100%;
 }
 
 .eye-five-float__heading strong,
