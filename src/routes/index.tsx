@@ -94,7 +94,8 @@ function Home() {
           <h2 id="evidence-vault-title">Your credentials stay private. Your evidence can be found.</h2>
           <p>Keep original licences, registrations, insurance policies and professional credentials in a private vault for authorised review. Public access is limited to approved summaries.</p>
           <p>Those summaries give search engines and AI assistants clear facts they can reference about your business, including the source, scope, date and status of each check. That supports SEO, answer engine optimisation (AEO) and generative engine optimisation (GEO).</p>
-          <Link to="/verify-business">Prepare your business checklist</Link>
+          <Link to="/evidence-vault">How the EyeSpyR vault works</Link>
+          <p><Link to="/verify-business">Prepare your business checklist</Link></p>
         </div>
         <div className="eye-profile">
           <p className="eye-kicker">Public evidence summary · Example only</p><h3>What search and AI can read</h3>

@@ -526,3 +526,31 @@ footer a:hover { color: var(--acid); }
   object-fit: contain;
   background: #0b1910;
 }
+
+.eye-legacy-copy {
+  max-width: 78ch;
+  margin-inline: auto;
+}
+
+.eye-legacy-copy section {
+  scroll-margin-top: 6rem;
+}
+
+.eye-legacy-copy p {
+  line-height: 1.72;
+  margin-block: 1em;
+}
+
+.eye-legacy-copy ul,
+.eye-page-body .eye-review-band ul {
+  padding-inline-start: 1.25rem;
+  list-style: disc;
+}
+
+.eye-legacy-copy li {
+  margin-block: .45em;
+}
+
+.eye-legacy-index {
+  columns: 2 16rem;
+}

@@ -12,16 +12,22 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as BetaInterestRouteImport } from './routes/beta-interest'
+import { Route as BrandIdentityRouteImport } from './routes/brand-identity'
 import { Route as BusinessReviewRouteImport } from './routes/business-review'
+import { Route as ContractorsAndTradesRouteImport } from './routes/contractors-and-trades'
+import { Route as EvidenceVaultRouteImport } from './routes/evidence-vault'
 import { Route as EyespyrRouteImport } from './routes/eyespyr'
+import { Route as HealthcareRouteImport } from './routes/healthcare'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as NetworkRouteImport } from './routes/network'
 import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as ProfessionalServicesRouteImport } from './routes/professional-services'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as ScanRouteImport } from './routes/scan'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TalcTvRouteImport } from './routes/talc-tv'
 import { Route as TransparencyRouteImport } from './routes/transparency'
+import { Route as TransportationRouteImport } from './routes/transportation'
 import { Route as TrustLayerRouteImport } from './routes/trust-layer'
 import { Route as UploadReceiptRouteImport } from './routes/upload-receipt'
 import { Route as VerifyBusinessRouteImport } from './routes/verify-business'
@@ -46,14 +52,34 @@ const BetaInterestRoute = BetaInterestRouteImport.update({
   path: '/beta-interest',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BrandIdentityRoute = BrandIdentityRouteImport.update({
+  id: '/brand-identity',
+  path: '/brand-identity',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BusinessReviewRoute = BusinessReviewRouteImport.update({
   id: '/business-review',
   path: '/business-review',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContractorsAndTradesRoute = ContractorsAndTradesRouteImport.update({
+  id: '/contractors-and-trades',
+  path: '/contractors-and-trades',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EvidenceVaultRoute = EvidenceVaultRouteImport.update({
+  id: '/evidence-vault',
+  path: '/evidence-vault',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EyespyrRoute = EyespyrRouteImport.update({
   id: '/eyespyr',
   path: '/eyespyr',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HealthcareRoute = HealthcareRouteImport.update({
+  id: '/healthcare',
+  path: '/healthcare',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HowItWorksRoute = HowItWorksRouteImport.update({
@@ -69,6 +95,11 @@ const NetworkRoute = NetworkRouteImport.update({
 const PricingRoute = PricingRouteImport.update({
   id: '/pricing',
   path: '/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfessionalServicesRoute = ProfessionalServicesRouteImport.update({
+  id: '/professional-services',
+  path: '/professional-services',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
@@ -94,6 +125,11 @@ const TalcTvRoute = TalcTvRouteImport.update({
 const TransparencyRoute = TransparencyRouteImport.update({
   id: '/transparency',
   path: '/transparency',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TransportationRoute = TransportationRouteImport.update({
+  id: '/transportation',
+  path: '/transportation',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TrustLayerRoute = TrustLayerRouteImport.update({
@@ -141,16 +177,22 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/beta-interest': typeof BetaInterestRoute
+  '/brand-identity': typeof BrandIdentityRoute
   '/business-review': typeof BusinessReviewRoute
+  '/contractors-and-trades': typeof ContractorsAndTradesRoute
+  '/evidence-vault': typeof EvidenceVaultRoute
   '/eyespyr': typeof EyespyrRoute
+  '/healthcare': typeof HealthcareRoute
   '/how-it-works': typeof HowItWorksRoute
   '/network': typeof NetworkRoute
   '/pricing': typeof PricingRoute
+  '/professional-services': typeof ProfessionalServicesRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/scan': typeof ScanRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/talc-tv': typeof TalcTvRoute
   '/transparency': typeof TransparencyRoute
+  '/transportation': typeof TransportationRoute
   '/trust-layer': typeof TrustLayerRoute
   '/upload-receipt': typeof UploadReceiptRoute
   '/verify-business': typeof VerifyBusinessRoute
@@ -164,16 +206,22 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/beta-interest': typeof BetaInterestRoute
+  '/brand-identity': typeof BrandIdentityRoute
   '/business-review': typeof BusinessReviewRoute
+  '/contractors-and-trades': typeof ContractorsAndTradesRoute
+  '/evidence-vault': typeof EvidenceVaultRoute
   '/eyespyr': typeof EyespyrRoute
+  '/healthcare': typeof HealthcareRoute
   '/how-it-works': typeof HowItWorksRoute
   '/network': typeof NetworkRoute
   '/pricing': typeof PricingRoute
+  '/professional-services': typeof ProfessionalServicesRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/scan': typeof ScanRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/talc-tv': typeof TalcTvRoute
   '/transparency': typeof TransparencyRoute
+  '/transportation': typeof TransportationRoute
   '/trust-layer': typeof TrustLayerRoute
   '/upload-receipt': typeof UploadReceiptRoute
   '/verify-business': typeof VerifyBusinessRoute
@@ -188,16 +236,22 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/beta-interest': typeof BetaInterestRoute
+  '/brand-identity': typeof BrandIdentityRoute
   '/business-review': typeof BusinessReviewRoute
+  '/contractors-and-trades': typeof ContractorsAndTradesRoute
+  '/evidence-vault': typeof EvidenceVaultRoute
   '/eyespyr': typeof EyespyrRoute
+  '/healthcare': typeof HealthcareRoute
   '/how-it-works': typeof HowItWorksRoute
   '/network': typeof NetworkRoute
   '/pricing': typeof PricingRoute
+  '/professional-services': typeof ProfessionalServicesRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/scan': typeof ScanRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/talc-tv': typeof TalcTvRoute
   '/transparency': typeof TransparencyRoute
+  '/transportation': typeof TransportationRoute
   '/trust-layer': typeof TrustLayerRoute
   '/upload-receipt': typeof UploadReceiptRoute
   '/verify-business': typeof VerifyBusinessRoute
@@ -213,16 +267,22 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/beta-interest'
+    | '/brand-identity'
     | '/business-review'
+    | '/contractors-and-trades'
+    | '/evidence-vault'
     | '/eyespyr'
+    | '/healthcare'
     | '/how-it-works'
     | '/network'
     | '/pricing'
+    | '/professional-services'
     | '/robots.txt'
     | '/scan'
     | '/sitemap.xml'
     | '/talc-tv'
     | '/transparency'
+    | '/transportation'
     | '/trust-layer'
     | '/upload-receipt'
     | '/verify-business'
@@ -236,16 +296,22 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/beta-interest'
+    | '/brand-identity'
     | '/business-review'
+    | '/contractors-and-trades'
+    | '/evidence-vault'
     | '/eyespyr'
+    | '/healthcare'
     | '/how-it-works'
     | '/network'
     | '/pricing'
+    | '/professional-services'
     | '/robots.txt'
     | '/scan'
     | '/sitemap.xml'
     | '/talc-tv'
     | '/transparency'
+    | '/transportation'
     | '/trust-layer'
     | '/upload-receipt'
     | '/verify-business'
@@ -259,16 +325,22 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/beta-interest'
+    | '/brand-identity'
     | '/business-review'
+    | '/contractors-and-trades'
+    | '/evidence-vault'
     | '/eyespyr'
+    | '/healthcare'
     | '/how-it-works'
     | '/network'
     | '/pricing'
+    | '/professional-services'
     | '/robots.txt'
     | '/scan'
     | '/sitemap.xml'
     | '/talc-tv'
     | '/transparency'
+    | '/transportation'
     | '/trust-layer'
     | '/upload-receipt'
     | '/verify-business'
@@ -283,16 +355,22 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
   BetaInterestRoute: typeof BetaInterestRoute
+  BrandIdentityRoute: typeof BrandIdentityRoute
   BusinessReviewRoute: typeof BusinessReviewRoute
+  ContractorsAndTradesRoute: typeof ContractorsAndTradesRoute
+  EvidenceVaultRoute: typeof EvidenceVaultRoute
   EyespyrRoute: typeof EyespyrRoute
+  HealthcareRoute: typeof HealthcareRoute
   HowItWorksRoute: typeof HowItWorksRoute
   NetworkRoute: typeof NetworkRoute
   PricingRoute: typeof PricingRoute
+  ProfessionalServicesRoute: typeof ProfessionalServicesRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   ScanRoute: typeof ScanRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TalcTvRoute: typeof TalcTvRoute
   TransparencyRoute: typeof TransparencyRoute
+  TransportationRoute: typeof TransportationRoute
   TrustLayerRoute: typeof TrustLayerRoute
   UploadReceiptRoute: typeof UploadReceiptRoute
   VerifyBusinessRoute: typeof VerifyBusinessRoute
@@ -326,6 +404,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BetaInterestRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/brand-identity': {
+      id: '/brand-identity'
+      path: '/brand-identity'
+      fullPath: '/brand-identity'
+      preLoaderRoute: typeof BrandIdentityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/business-review': {
       id: '/business-review'
       path: '/business-review'
@@ -333,11 +418,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BusinessReviewRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contractors-and-trades': {
+      id: '/contractors-and-trades'
+      path: '/contractors-and-trades'
+      fullPath: '/contractors-and-trades'
+      preLoaderRoute: typeof ContractorsAndTradesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/evidence-vault': {
+      id: '/evidence-vault'
+      path: '/evidence-vault'
+      fullPath: '/evidence-vault'
+      preLoaderRoute: typeof EvidenceVaultRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/eyespyr': {
       id: '/eyespyr'
       path: '/eyespyr'
       fullPath: '/eyespyr'
       preLoaderRoute: typeof EyespyrRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/healthcare': {
+      id: '/healthcare'
+      path: '/healthcare'
+      fullPath: '/healthcare'
+      preLoaderRoute: typeof HealthcareRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/how-it-works': {
@@ -359,6 +465,13 @@ declare module '@tanstack/react-router' {
       path: '/pricing'
       fullPath: '/pricing'
       preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/professional-services': {
+      id: '/professional-services'
+      path: '/professional-services'
+      fullPath: '/professional-services'
+      preLoaderRoute: typeof ProfessionalServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/robots.txt': {
@@ -394,6 +507,13 @@ declare module '@tanstack/react-router' {
       path: '/transparency'
       fullPath: '/transparency'
       preLoaderRoute: typeof TransparencyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/transportation': {
+      id: '/transportation'
+      path: '/transportation'
+      fullPath: '/transportation'
+      preLoaderRoute: typeof TransportationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/trust-layer': {
@@ -459,16 +579,22 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
   BetaInterestRoute: BetaInterestRoute,
+  BrandIdentityRoute: BrandIdentityRoute,
   BusinessReviewRoute: BusinessReviewRoute,
+  ContractorsAndTradesRoute: ContractorsAndTradesRoute,
+  EvidenceVaultRoute: EvidenceVaultRoute,
   EyespyrRoute: EyespyrRoute,
+  HealthcareRoute: HealthcareRoute,
   HowItWorksRoute: HowItWorksRoute,
   NetworkRoute: NetworkRoute,
   PricingRoute: PricingRoute,
+  ProfessionalServicesRoute: ProfessionalServicesRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   ScanRoute: ScanRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TalcTvRoute: TalcTvRoute,
   TransparencyRoute: TransparencyRoute,
+  TransportationRoute: TransportationRoute,
   TrustLayerRoute: TrustLayerRoute,
   UploadReceiptRoute: UploadReceiptRoute,
   VerifyBusinessRoute: VerifyBusinessRoute,

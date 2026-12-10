@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { getRequest } from "@tanstack/react-start/server";
+import { vaultJournalPosts } from "@/content/vault-journal";
+import { vaultPages } from "@/content/vault-pages";
 import campaignJournal from "@/components/campaign-journal";
 
 const FALLBACK_ORIGIN = "https://eyespyr.com";
@@ -29,6 +31,9 @@ export const Route = createFileRoute("/sitemap.xml")({
         const BASE_URL = originFromRequest();
 
         const entries: SitemapEntry[] = [
+          { path: "/evidence-vault", changefreq: "monthly", priority: "0.9" },
+          ...Object.values(vaultPages).map(({ path }) => ({ path })),
+          ...vaultJournalPosts.map((post) => ({ path: `/journal/${post.slug}` })),
           ...campaignJournal.map((post) => ({ path: `/journal/${post.slug}/` })),
           { path: "/beta-interest", changefreq: "monthly", priority: "0.8" },
           { path: "/journal/check-business-social-profiles-project-evidence/" },

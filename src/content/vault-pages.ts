@@ -1,0 +1,67 @@
+export const vaultPages = {
+  brand: {
+    path: "/brand-identity",
+    title: "Brand identity and public evidence research",
+    intro: "Follow the public trail behind a business name, a service claim or a shared project. EyeSpyR’s proposed protection workflow starts with records a reviewer can trace.",
+    post: "follow-public-brand-evidence",
+    sections: [
+      ["Start with the exact business", "Build the entity record from the legal name, trading names, website, service jurisdiction, public profiles and public reviews. Record the source URL, observation date, exact claim and why it matters. A similar trading name or a shop photo alone leaves the identity open. Compare the record with an appropriate registry or issuer and keep alternate matches visible until the source resolves them."],
+      ["Search public social media for leads", "Look at public business posts, captions, tagged business accounts, public portfolio pages and trade or community references where access and use are permitted. Trace the original post and note when it was published. A shared project photo may identify a subcontractor, supplier or client worth asking about. A photo may also have been reposted with no involvement at all. Record the lead separately from a source check and respect platform access restrictions, publication rights and the privacy of individuals."],
+      ["Confirm who actually did the work", "For a fictional warehouse renovation, two companies post the same finished wall. The first supplied the partition system, and the second installed it. The evidence record ties each party to the work it performed using the authorised project description and corroborating records. Only approved, scoped details belong in a public case. Keep private client records and identifying details outside public summaries."],
+      ["Feed discrepancies into the planned protection layer", "If a public profile implies a current affiliation, licence or territory that an issuer or project record contradicts, record each source and date. Ask the business for context, preserve the response and escalate a material unresolved issue for human review. Public comments can show customer experience or prompt questions. Any substantiated dispute requires its own evidence and scope. Monitoring, brand management and dispute review remain in preparation."],
+      ["Make the brand easier to recognise", "Use the confirmed trading-name relationship, current public website and accurate service areas consistently wherever you describe the business. Publish an attributed account of real work and give the reader a way to check material facts. Accurate public summaries help customers and retrieval systems distinguish businesses with similar names and connect the right company to the right work."],
+    ],
+  },
+  transportation: {
+    path: "/transportation",
+    title: "How EyeSpyR would work for transportation and logistics",
+    intro: "Give a shipper a clear record of the carrier, operating scope, coverage and actual lane experience, with private driver and shipment information kept out of the process.",
+    post: "carrier-entity-cargo-and-lane-checks",
+    sections: [
+      ["Identify the carrier performing the work", "Start with the contracting business, trading name, operating base and service areas. When a broker or dispatcher arranges the load and another entity moves it, record those roles separately. Check the applicable operating authority or carrier record with the issuing body for the stated jurisdiction and activity. Keep the distinction if the billing company and the authority holder differ."],
+      ["Check the operation the shipper needs", "Record the proposed route, equipment and service type. An authority, training credential or policy for one activity may have different limits for another. Keep commercial auto and cargo evidence distinct. Note who issued each record, who holds it, its scope and effective dates. Where a shipper needs confirmation for a specific cargo type or route, identify the appropriate issuer or broker question."],
+      ["Use lane experience as first-hand evidence", "A fleet can describe recurring lanes, equipment and dispatch procedures using real operating experience at an appropriate level. It can document a verified handoff with a terminal or subcontracted carrier where the evidence and permissions support publication. Keep individual driver records, shipment identifiers, client documents and exact live routing outside the public material."],
+      ["Worked example: a substituted carrier", "A shipper books a refrigerated delivery through a logistics broker. A replacement carrier is assigned before pickup. The reviewer updates the performing entity and reopens the applicable authority, equipment and coverage checks for that party. A prior source check stays attached to the original entity and dates. While the new coverage check is pending, its status remains visible."],
+      ["What could be published", "A public summary could identify the company, stated operating scope, named public source and most recent check date. Where coverage is appropriate to describe, publish only the approved result and scope. Vault uploads, managed review and public release through that workflow are in preparation. A company can already use a checklist to get the records and renewal owners organised."],
+    ],
+  },
+  healthcare: {
+    path: "/healthcare",
+    title: "How EyeSpyR would work for healthcare and wellness",
+    intro: "Help a patient or referrer distinguish the practice, the individual provider and the services their public credentials support.",
+    post: "practice-and-practitioner-credentials",
+    sections: [
+      ["Identify the practice and the person providing care", "Record the practice’s legal and trading names, location and stated services. Keep a provider’s legal or professional name, public practice relationship and jurisdiction separate from the business listing. For a regulated provider, check the appropriate public register for the particular designation and status. If a public entry cannot be matched with confidence, document the ambiguity and where to follow up."],
+      ["Separate designation, training and coverage", "A regulated designation, a course completion and a professional association membership describe different things. Identify the issuing body and whose name is on the record. Keep any insurance evidence with the appropriate holder, activity, source and dates. Where a reviewer has only a supplied claim or no current public source, retain that status rather than presenting it as a regulator’s confirmation."],
+      ["Describe expertise without patient records", "A practice can publish an original explanation of its services, accessibility, booking process or the questions a patient can ask a qualified provider. Give the author or reviewer’s name where appropriate and explain the scope of the piece. EyeSpyR’s evidence model excludes patient records. Use explanatory examples that do not disclose identifiable cases or imply outcomes."],
+      ["Worked example: a new practitioner", "A clinic adds a clinician offering a service across two locations. The profile records who holds the credential, where they practise and the source checked. Where a second jurisdiction applies, it gets its own check. The clinic can update its public page to show which clinician offers the service and where. Qualifications of the previous provider stay attached to the relevant historic evidence."],
+      ["Prepare the business side now", "Gather public regulator references, current practice details and approved credential descriptions. Assign a person to keep practitioner relationships current and update the website when they change. The planned vault concerns business and professional evidence. It is separate from clinical systems, and the private upload and managed review features are in preparation."],
+    ],
+  },
+  contractors: {
+    path: "/contractors-and-trades",
+    title: "How EyeSpyR would work for contractors and trades",
+    intro: "Show a customer who signs the agreement, who does the specialised work, what coverage was checked and which projects demonstrate experience.",
+    post: "contractor-quote-and-trade-scope",
+    sections: [
+      ["Match the quote to the business", "Record the name that signs the quote, the trading name on the truck or website and the jurisdiction. Where a public registry or municipal reference establishes the relationship, record which source did so and on what date. If the contractor works across municipalities, identify where it operates and which licensing checks apply to the job being considered."],
+      ["Break a project into scopes", "A renovation may involve general contracting, electrical, gas and plumbing. Give each specialised activity its own responsible party and issuer question. Keep the licence and insurance rows separate. A project page can describe coordination and cite the scopes performed by other businesses when the facts and permission support that description."],
+      ["Prepare for a bid with real evidence", "Pair the scope and supporting evidence with a short account of a relevant completed project. Include the constraint the team faced, what it did and which portion it owned. Record the time period and any point a buyer should check again for a different job. A current review can use the experience while keeping the historic project dates visible."],
+      ["Worked example: two names and one trade gap", "A carpenter’s brand appears on a deck quote while the registered company name is on the agreement. The business can record the name relationship separately from permits and specialised work. If the deck includes electrical lighting assigned to a subcontractor, check that party and scope separately. A strong customer review of the carpentry remains useful track-record context while the other check is open."],
+      ["Plan the broker handoff", "InsuranceBrokers.io is the proposed first power partner. A future pilot could help contractors organise coverage questions for the exact work in a bid. The broker’s role would stay scoped to the evidence it can support. EyeSpyR would keep its own source decisions. Prepare the checklist today while broker services and private uploads remain in preparation."],
+    ],
+  },
+  professional: {
+    path: "/professional-services",
+    title: "How EyeSpyR would work for professional services",
+    intro: "Show the firm, the person responsible, the exact designation or experience behind the work and the date a source was checked.",
+    post: "firm-credentials-and-signed-work",
+    sections: [
+      ["Identify the firm and the responsible person", "Match the name on an engagement to the public brand. List the actual services and where the firm offers them. When the service depends on a named individual, make the relationship explicit. If a firm publishes an article under its own name, an attributed reviewer can explain who checked a technical claim and why that reviewer is qualified to do so."],
+      ["Record the authority and the scope", "Where relevant, look up the designation or authority with the issuer for the named person and jurisdiction. Distinguish membership, training, awards and regulatory status. Keep professional liability evidence tied to the services and dates it describes, with open scope questions visible. A related company or past employer’s credential stays with that entity."],
+      ["Describe work people can learn from", "A consulting or design firm can publish an original account of a process it carried out, the tradeoffs it considered and how it measured an outcome. Obtain permission for client names or use examples that protect confidential information. Keep private client, investor and borrower records out of the vault model and public profile."],
+      ["Worked example: a change of lead", "A firm plans to assign a new engagement lead after a staff departure. The business checks the incoming person’s status and scope. It separately reviews the historical project pages to preserve accurate attribution. Its current service page describes who is now responsible, while earlier work retains the time and names appropriate to that project."],
+      ["What a future summary can show", "An approved public summary can show which person holds what designation, the issuer, the check date and any scope limitations. Show who supplied a claim and whether a source was checked. Clients can use the public summary to ask better engagement questions. The managed review and document upload workflow is staged."],
+    ],
+  },
+} as const;
