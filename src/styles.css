@@ -466,34 +466,58 @@ footer a:hover { color: var(--acid); }
 .eye-coverage__icons {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem;
-  margin-bottom: 0.2rem;
+  gap: .38rem;
+  margin: .18rem 0 .42rem;
 }
 
-.eye-coverage__icon {
+.eye-coverage__lens {
+  position: relative;
   display: grid;
   place-items: center;
-  width: 1.95rem;
-  height: 1.65rem;
-  border: 1px solid #537267;
-  border-radius: 0.45rem;
-  background: #142720;
-  color: #7d9b8d;
+  width: 2.26rem;
+  height: 2.26rem;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid #63864c;
+  border-radius: .66rem;
+  color: #779382;
+  background: #152920;
 }
 
-.eye-coverage__icon svg {
-  grid-area: 1 / 1;
+.eye-coverage__lens[data-half="true"] {
+  border-color: #7e7661;
+  border-style: dashed;
 }
 
-.eye-coverage__fill {
-  color: #baf878;
-  fill: #294b31;
-  filter: drop-shadow(0 0 3px #a2f56d55);
+.eye-coverage__active {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #e5ffb9;
+  background: radial-gradient(ellipse at 50% 42%, #4d7534, #1d3523 76%);
+  box-shadow: inset 0 1px #d9ff9e44;
 }
 
-.eye-coverage__fill circle {
-  fill: #baf878;
-  stroke: #d9ffb6;
+.eye-coverage__active svg {
+  fill: #203b26;
+  filter: drop-shadow(0 0 3px #baff7955);
+}
+
+.eye-coverage__active circle {
+  fill: #12271b;
+  stroke: #b7ff69;
+  stroke-width: 2.3;
+}
+
+.eye-coverage__lens[data-half="true"] .eye-coverage__active {
+  clip-path: inset(0 50% 0 0);
+  color: #ffe5a3;
+  background: radial-gradient(ellipse at 50% 42%, #725629, #302b21 76%);
+}
+
+.eye-coverage__lens[data-half="true"] .eye-coverage__active circle {
+  stroke: #ffd47d;
 }
 
 .eye-five-float__heading strong,
