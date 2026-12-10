@@ -1,3 +1,4 @@
+import { FiveEyesCoverage } from "./FiveEyesCoverage";
 import { verificationStatuses, type EvidenceItem } from "@/lib/evidence-model";
 import {
   assessReviewReadiness,
@@ -88,6 +89,37 @@ export function FiveEyesAssessment() {
             <p>{detail}</p>
           </article>
         ))}
+      </div>
+      <div className="eye-review-band">
+        <h2>How to read the eyes</h2>
+        <p>
+          A full eye means the required sources for that lens were checked for the stated work
+          and jurisdiction. A half eye means at least one required source was checked and others
+          are still pending. Open issues and reviewer decisions have their own statuses.
+        </p>
+        <div className="eye-info-grid">
+          <article>
+            <FiveEyesCoverage count={4.5} />
+            <p>
+              Four lenses have complete source checks. In Licences &amp; Insurance, the trade
+              licence was checked with its issuer and the insurance scope still needs confirmation.
+            </p>
+          </article>
+          <article>
+            <FiveEyesCoverage count={5} />
+            <p>
+              All five lenses have complete source checks. A material unresolved finding can still
+              place the review on hold.
+            </p>
+          </article>
+        </div>
+        <h3>What a Google Maps listing tells you</h3>
+        <p>
+          Google’s video verification can accept a business permit, invoice or utility bill as
+          evidence that someone represents the business. EyeSpyR’s review framework records
+          trade licences and insurance separately, with the issuer, covered work and dates.
+          {" "}<a href="https://support.google.com/business/answer/14271705?hl=en">Google’s video verification requirements</a>
+        </p>
       </div>
       <div className="eye-review-band">
         <h2>How the same claim can read at different stages</h2>

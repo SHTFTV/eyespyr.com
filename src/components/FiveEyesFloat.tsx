@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Eye, X } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { FiveEyesCoverage } from "./FiveEyesCoverage";
 
 export function FiveEyesFloat({ showBeta = false }: { showBeta?: boolean }) {
   const [visible, setVisible] = useState(true);
@@ -31,12 +32,12 @@ export function FiveEyesFloat({ showBeta = false }: { showBeta?: boolean }) {
         <X size={19} aria-hidden="true" />
       </button>
       <div className="eye-five-float__heading">
-        <span className="eye-five-float__symbol"><Eye size={24} strokeWidth={1.75} aria-hidden="true" /></span>
         <div>
           <strong>Five Eyes</strong>
           <span>Assessment preview</span>
         </div>
       </div>
+      <FiveEyesCoverage count={4.5} />
       <Link to="/business-review" hash="five-eyes-assessment">
         See what Five Eyes checks <ArrowUpRight size={14} aria-hidden="true" />
       </Link>

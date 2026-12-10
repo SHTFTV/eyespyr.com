@@ -456,16 +456,32 @@ footer a:hover { color: var(--acid); }
   margin-bottom: .25rem;
 }
 
-.eye-five-float__symbol {
+.eye-coverage {
   display: grid;
-  flex: none;
-  width: 2.65rem;
-  height: 2.65rem;
-  place-items: center;
-  border: 1px solid #a6c28a8f;
-  border-radius: 50%;
-  background: #14221a;
-  color: var(--acid);
+  gap: 0.15rem;
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+
+.eye-coverage__icons {
+  display: flex;
+  gap: 0.25rem;
+  color: #169e86;
+}
+
+.eye-coverage__icon {
+  position: relative;
+  display: inline-flex;
+}
+
+.eye-coverage__fill {
+  position: absolute;
+  inset: 0;
+  fill: currentColor;
+}
+
+.eye-coverage__fill circle {
+  stroke: #f4fffc;
 }
 
 .eye-five-float__heading strong,
