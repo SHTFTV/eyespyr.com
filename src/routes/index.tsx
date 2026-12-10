@@ -88,6 +88,20 @@ function Home() {
   return (
     <SiteLayout>
       <HomeHero />
+      <section id="evidence-vault" className="eye-aeo" aria-labelledby="evidence-vault-title">
+        <div>
+          <p className="eye-kicker">EyeSpyR evidence vault · In preparation</p>
+          <h2 id="evidence-vault-title">Your credentials stay private. Your evidence can be found.</h2>
+          <p>Keep original licences, registrations, insurance policies and professional credentials in a private vault for authorised review. Public access is limited to approved summaries.</p>
+          <p>Those summaries give search engines and AI assistants clear facts they can reference about your business, including the source, scope, date and status of each check. That supports SEO, answer engine optimisation (AEO) and generative engine optimisation (GEO).</p>
+          <Link to="/trust-layer">See the source-of-truth framework</Link>
+        </div>
+        <div className="eye-profile">
+          <p className="eye-kicker">Public evidence summary · Example only</p><h3>What search and AI can read</h3>
+          <dl>{profile.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+          <small>Private uploads are in preparation. Search rankings and AI citations are not guaranteed.</small>
+        </div>
+      </section>
       <FiveEyesFloat showBeta />
       <EvidenceBands ids={["protection"]} />
       <section className="eye-evidence">
@@ -102,19 +116,6 @@ function Home() {
         </div>
       </section>
       <EvidenceBands ids={["gather", "layers"]} />
-      <section className="eye-aeo">
-        <div>
-          <p className="eye-kicker">Answer engine optimisation / AEO</p>
-          <h2>Be the source<br />in your field.</h2>
-          <p>The planned evidence vault keeps original licence, registration and insurance documents accessible only to authorised users. An approved public summary can give people, search engines and AI assistants the named issuer, checked scope, dates and status for each claim. Private uploads are still in preparation.</p>
-          <Link to="/trust-layer">See the source-of-truth framework</Link>
-        </div>
-        <div className="eye-profile">
-          <p className="eye-kicker">Profile structure / Example only</p><h3>Your business</h3>
-          <dl>{profile.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-          <small>Clear records support understanding. Search rankings and AI citations are not guaranteed.</small>
-        </div>
-      </section>
       <section className="eye-industries">
         <p className="eye-kicker">Contractors first. A broader purpose.</p>
         <h2>Every profession has<br />something worth checking.</h2>
