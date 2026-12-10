@@ -89,6 +89,7 @@ function Home() {
     <SiteLayout>
       <HomeHero />
       <FiveEyesFloat showBeta />
+      <EvidenceBands ids={["protection"]} />
       <section className="eye-evidence">
         <div className="eye-section-head">
           <div><p className="eye-kicker">Start with the record</p><h2>Make the important<br />details checkable.</h2></div>
@@ -105,7 +106,7 @@ function Home() {
         <div>
           <p className="eye-kicker">Answer engine optimisation / AEO</p>
           <h2>Be the source<br />in your field.</h2>
-          <p>Help people and answer engines understand who you are, what you know and where the evidence comes from. Build a consistent business identity, explain your specialisms and connect original expertise to supporting records.</p>
+          <p>The planned evidence vault keeps original licence, registration and insurance documents accessible only to authorised users. An approved public summary can give people, search engines and AI assistants the named issuer, checked scope, dates and status for each claim. Private uploads are still in preparation.</p>
           <Link to="/trust-layer">See the source-of-truth framework</Link>
         </div>
         <div className="eye-profile">
@@ -120,7 +121,7 @@ function Home() {
         <div>{industries.map(([title, text]) => <article key={title}><h3>{title}</h3><p>{text}</p></article>)}</div>
         <Link to="/network">Explore industries</Link>
       </section>
-      <EvidenceBands ids={["protection", "brand"]} />
+      <EvidenceBands ids={["brand"]} />
       <section className="eye-talc" aria-labelledby="eye-talc-heading">
         <div>
           <p className="eye-kicker">TALC.tv</p>
