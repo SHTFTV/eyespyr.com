@@ -102,3 +102,12 @@ When an automated or semi-automated script gathers brand identity for a business
 - Is there zero collection or display of sensitive personal or third-party client/patient/driver/investor/borrower data?
 
 The current implementation offers the checklist and an email draft. Automated collection, private intake and publishing decisions are staged.
+
+
+## Five Eyes assessment
+
+The staged assessment reads each of the four evidence layers and adds track-record context. The five-step review journey remains a separate workflow. Record a status per claim. Social activity, business-supplied documents and review volume cannot promote a claim to source checked.
+
+The reviewer specifies the work scope and the evidence needed for that scope. A dated, substantiated material issue that remains open holds a recommendation for the affected scope. An uncorroborated material report calls for more evidence and provides no basis for a public finding. Surface expired, unresolved and out-of-scope items separately from current source checks. Record the response and supporting facts before closing an issue.
+
+The preview offers no overall rating or badge. The readiness helper can mark a review incomplete, place it on hold or route it for human decision. It cannot publish a recommendation. Publish only approved, redacted evidence summaries. Keep sensitive identifiers, private files and third-party personal records out of the assessment preview and public outputs.
