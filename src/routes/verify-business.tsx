@@ -9,7 +9,12 @@ import {
   type Industry,
   type Scope,
 } from "@/lib/credential-checklist";
-import { enquiryDelivery, sendEnquiry } from "@/lib/enquiry.functions";
+import {
+  evidenceLayers,
+  readinessStates,
+  verificationStatuses,
+  type EvidenceLayer,
+} from "@/lib/evidence-model";
 import ogImg from "@/assets/og-eyespyr.jpg";
 const SITE_URL = "https://eyespyr.com";
 const OG_IMAGE = `${SITE_URL}${ogImg}`;
@@ -17,7 +22,6 @@ const TITLE = "Business Credential Checklist & Early Access — EyeSpyR";
 const DESC =
   "Find the credentials relevant to your industry and location. Prepare your checklist and contact EyeSpyR about early access. Document uploads are not open yet.";
 export const Route = createFileRoute("/verify-business")({
-  loader: () => enquiryDelivery(),
   head: () => ({
     meta: [
       { title: TITLE },
@@ -56,14 +60,13 @@ function VerifyBusiness() {
   const [industry, setIndustry] = useState<Industry>("building");
   const [scope, setScope] = useState<Scope>(emptyScope);
   const [location, setLocation] = useState("bc");
-  const { enabled } = Route.useLoaderData();
   const [draft, setDraft] = useState("");
-  const [replyEmail, setReplyEmail] = useState("");
-  const [requestId, setRequestId] = useState("");
-  const [trap, setTrap] = useState("");
-  const [delivery, setDelivery] = useState<"idle" | "sending" | "accepted" | "failed">("idle");
   const checklist = credentialChecklist(industry, scope);
   const industryLabel = industries.find(([id]) => id === industry)?.[1];
+  const layers = Object.entries(evidenceLayers) as [
+    EvidenceLayer,
+    (typeof evidenceLayers)[EvidenceLayer],
+  ][];
   function prepare(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
@@ -86,27 +89,19 @@ function VerifyBusiness() {
       `Website / portfolio: ${data.get("website") || "Not provided"}`,
       "",
       "Checklist readiness:",
-      ...checklist.map((item) => `${item.title}: ${data.get(item.id) || "Help me check"}`),
+      ...layers.flatMap(([layer, detail]) => [
+        detail.title,
+        ...checklist
+          .filter((item) => item.layer === layer)
+          .map((item) => {
+            const state = data.get(item.id) as keyof typeof readinessStates | "";
+            return `- ${item.title}: ${readinessStates[state as keyof typeof readinessStates] ?? "Help me check"}`;
+          }),
+      ]),
       "",
       "This is an early-access enquiry, not a credential submission. No documents are attached.",
     ].join("\n");
-    setReplyEmail(String(data.get("email")));
-    setTrap(String(data.get("websiteExtra") || ""));
-    setRequestId(crypto.randomUUID());
-    setDelivery("idle");
     setDraft(body);
-  }
-  async function send() {
-    if (delivery === "sending" || delivery === "accepted") return;
-    setDelivery("sending");
-    try {
-      const result = await sendEnquiry({
-        data: { email: replyEmail, body: draft, requestId, websiteExtra: trap, consent: true },
-      });
-      setDelivery(result.accepted ? "accepted" : "failed");
-    } catch {
-      setDelivery("failed");
-    }
   }
   function toggle(key: keyof Scope) {
     setScope((current) => ({ ...current, [key]: !current[key] }));
@@ -122,20 +117,13 @@ function VerifyBusiness() {
       />
       <section className="mx-auto max-w-4xl px-5 pb-24 sm:px-8">
         <div className="panel mb-8 border-[color:var(--acid)] p-6 text-base leading-relaxed">
-          <strong>Start with your business profile.</strong>{" "}
-          {enabled
-            ? "Review your details, then send your enquiry to our review team."
-            : "Fill out your details and preview an email to our review team. Direct website sending is being connected; for now, send the prepared draft through your email app."}{" "}
-          Secure document uploads and badge activation are not open yet.
+          <strong>Start with your business profile.</strong> Prepare a draft and send it through
+          your email app. Direct website sending, automated registry verification, secure uploads
+          and badge activation are in preparation. Opening a checklist, sending an enquiry or paying
+          a fee does not verify a business, guarantee workmanship, or guarantee search rankings or
+          AI citations.
         </div>
-        <form
-          onSubmit={prepare}
-          onChange={() => {
-            setDraft("");
-            setDelivery("idle");
-          }}
-          className="space-y-8"
-        >
+        <form onSubmit={prepare} onChange={() => setDraft("")} className="space-y-8">
           <fieldset className="panel space-y-5 p-6 sm:p-8">
             <legend className="px-2 text-xl font-bold">1. Your business & location</legend>
             <label className="block">
@@ -208,8 +196,8 @@ function VerifyBusiness() {
             <div>
               <p className="font-semibold">Your three service keywords *</p>
               <p className="mt-1 text-sm text-muted-foreground">
-                Use a service or short phrase for each, such as drain cleaning, electrical contracting or
-                freight hauling.
+                Use a service or short phrase for each, such as drain cleaning, electrical
+                contracting or freight hauling.
               </p>
               <div className="mt-3 grid gap-4 sm:grid-cols-3">
                 {[1, 2, 3].map((i) => (
@@ -335,31 +323,46 @@ function VerifyBusiness() {
               does not verify a credential.
             </p>
             <div aria-live="polite" className="space-y-4">
-              {checklist.map((item) => (
-                <div key={`${industry}-${item.id}`} className="rounded-md border border-border p-5">
-                  <h2 className="text-lg font-bold">{item.title}</h2>
-                  <p className="mt-1 text-sm text-[color:var(--acid)]">{item.when}</p>
-                  <p className="mt-3 leading-relaxed text-muted-foreground">{item.evidence}</p>
-                  {item.source && (
-                    <a
-                      className="mt-3 inline-block underline underline-offset-4"
-                      href={item.source}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Official guidance ↗
-                    </a>
-                  )}
-                  <label className="mt-4 block text-sm">
-                    Readiness — {item.title}
-                    <select className={inputClass} name={item.id} defaultValue="Help me check">
-                      <option>Help me check</option>
-                      <option>Ready</option>
-                      <option>Need to obtain or renew</option>
-                      <option>Not applicable — please review</option>
-                    </select>
-                  </label>
-                </div>
+              {layers.map(([layer, detail]) => (
+                <section key={layer} className="space-y-3">
+                  <h2 className="text-xl font-bold">{detail.title}</h2>
+                  <p className="text-muted-foreground">{detail.detail}</p>
+                  {checklist
+                    .filter((item) => item.layer === layer)
+                    .map((item) => (
+                      <div
+                        key={`${industry}-${item.id}`}
+                        className="rounded-md border border-border p-5"
+                      >
+                        <h3 className="text-lg font-bold">{item.title}</h3>
+                        <p className="mt-1 text-sm text-[color:var(--acid)]">{item.when}</p>
+                        <p className="mt-3 leading-relaxed text-muted-foreground">
+                          {item.evidence}
+                        </p>
+                        {item.source && (
+                          <a
+                            className="mt-3 inline-block underline underline-offset-4"
+                            href={item.source}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            Official guidance ↗
+                          </a>
+                        )}
+                        <label className="mt-4 block text-sm">
+                          Readiness — {item.title}
+                          <select className={inputClass} name={item.id} defaultValue="">
+                            <option value="">Select readiness</option>
+                            {Object.entries(readinessStates).map(([value, label]) => (
+                              <option key={value} value={value}>
+                                {label}
+                              </option>
+                            ))}
+                          </select>
+                        </label>
+                      </div>
+                    ))}
+                </section>
               ))}
             </div>
             <details className="border-t border-border pt-4">
@@ -373,10 +376,8 @@ function VerifyBusiness() {
                   “no expiry”), and a file attachment with replace/remove controls.
                 </p>
                 <p>
-                  You will see the accepted formats and file-size limit before uploading, who can
-                  review the document and the retention policy. The future status flow is: received
-                  → in review → checked, more information needed, or unable to verify. An expired
-                  credential will be labelled separately.
+                  The planned review keeps each claim’s state separate from checklist readiness.
+                  Evidence statuses include {Object.values(verificationStatuses).join(", ")}.
                 </p>
                 <p>
                   Document files should stay private. A future public status will identify what was
@@ -389,8 +390,7 @@ function VerifyBusiness() {
           <fieldset className="panel space-y-5 p-6 sm:p-8">
             <legend className="px-2 text-xl font-bold">3. Contact & review</legend>
             <p className="text-muted-foreground">
-              Required fields are marked *. No payment or credential document upload is
-              involved.
+              Required fields are marked *. No payment or credential document upload is involved.
             </p>
             <div className="grid gap-5 sm:grid-cols-2">
               <label>
@@ -462,22 +462,16 @@ function VerifyBusiness() {
               Anything else we should know? (optional)
               <textarea className={inputClass} name="notes" rows={3} maxLength={1000} />
             </label>
-            <div hidden aria-hidden="true">
-              <label>
-                Leave this blank
-                <input name="websiteExtra" tabIndex={-1} autoComplete="off" />
-              </label>
-            </div>
             <p className="text-sm text-muted-foreground">
-              Business information only. Do not include identity documents, tax numbers, financial
-              records or client information. An enquiry does not create a public listing or verify
-              your business.
+              Use public business information only. Leave out SINs, tax account numbers, passports,
+              birth dates, financial records, private credentials, shipment details and personal
+              records about clients, patients, investors, borrowers or drivers.
             </p>
             <label className="flex items-start gap-3">
               <input type="checkbox" required name="consent" className="mt-1 h-5 w-5 shrink-0" />
               <span>
-                I agree to share these details with Industry Army Marketing’s review team for
-                this enquiry and to be contacted about it. This is not a newsletter signup.
+                I agree to share these details with Industry Army Marketing’s review team for this
+                enquiry and to be contacted about it. This is not a newsletter signup.
               </span>
             </label>
             <button className="acid-btn w-full justify-center" type="submit">
@@ -488,58 +482,20 @@ function VerifyBusiness() {
                 className="space-y-4 rounded-md border border-[color:var(--acid)] p-5"
                 role="status"
               >
-                <h2 className="text-xl font-bold">
-                  {delivery === "accepted"
-                    ? "Enquiry accepted for email delivery"
-                    : "Review your enquiry — not sent"}
-                </h2>
+                <h2 className="text-xl font-bold">Review your enquiry draft</h2>
                 <p>
-                  {enabled
-                    ? "Send your reviewed enquiry to "
-                    : "Open your email app and send your reviewed enquiry to "}
-                  <a className="break-all underline" href={`mailto:${recipient}`}>
-                    {recipient}
-                  </a>
-                  . Colin, the founder, will reply from colin@industryarmymarketing.com.
+                  Open your email app to review and send the draft. Nothing is sent from this form.
                 </p>
                 <label className="block">
                   Your enquiry
                   <textarea readOnly className={inputClass} rows={10} value={draft} />
                 </label>
-                {enabled && (
-                  <button
-                    type="button"
-                    className="acid-btn"
-                    disabled={delivery === "sending" || delivery === "accepted"}
-                    onClick={send}
-                  >
-                    {delivery === "sending"
-                      ? "Sending…"
-                      : delivery === "accepted"
-                        ? "Accepted for delivery"
-                        : "Send to partnerships"}
-                  </button>
-                )}
-                {delivery === "accepted" && (
-                  <p>
-                    Your email provider submission was accepted. This is not confirmation of inbox
-                    delivery or business verification.
-                  </p>
-                )}
-                {delivery === "failed" && (
-                  <p role="alert">
-                    We could not confirm sending. Your details are still here. Retry or send the
-                    email draft below.
-                  </p>
-                )}
-                {delivery !== "accepted" && (
-                  <a
-                    className="acid-btn"
-                    href={`mailto:${recipient}?subject=${encodeURIComponent("EyeSpyR early-access enquiry")}&body=${encodeURIComponent(draft)}`}
-                  >
-                    Open email draft
-                  </a>
-                )}
+                <a
+                  className="acid-btn"
+                  href={`mailto:${recipient}?subject=${encodeURIComponent("EyeSpyR early-access enquiry")}&body=${encodeURIComponent(draft)}`}
+                >
+                  Open email draft
+                </a>
                 <p className="text-sm text-muted-foreground">
                   No email app? Copy the text above into your webmail. Sending an enquiry does not
                   issue a badge or activate monitoring.

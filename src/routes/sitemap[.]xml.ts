@@ -35,6 +35,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/business-review", changefreq: "monthly", priority: "0.8" },
           { path: "/businesses/full-flow-hydraulics/", changefreq: "monthly", priority: "0.8" },
           { path: "/journal/contractor-liability-insurance-renewal-record/" },
+          { path: "/journal/worksafebc-clearance-check-when-subcontractor-changes/" },
           { path: "/journal/business-name-and-source-records/" },
           { path: "/journal/why-evidence-needs-a-date/" },
           { path: "/journal/read-different-signals-separately/" },
@@ -52,8 +53,6 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/upload-receipt", changefreq: "monthly", priority: "0.9" },
           { path: "/verify-business", changefreq: "monthly", priority: "0.9" },
           { path: "/talc-tv", changefreq: "weekly", priority: "0.9" },
-          { path: "/entry/REC-99281-XM", changefreq: "weekly", priority: "0.6" },
-          { path: "/entry/BIZ-7731-LH", changefreq: "weekly", priority: "0.6" },
         ];
 
         const urls = entries.map((e) =>

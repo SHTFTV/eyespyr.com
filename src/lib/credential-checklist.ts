@@ -1,5 +1,8 @@
+import type { EvidenceLayer } from "./evidence-model";
+
 export type Credential = {
   id: string;
+  layer: EvidenceLayer;
   title: string;
   when: string;
   evidence: string;
@@ -71,6 +74,7 @@ const sectorEvidence: Partial<Record<Industry, Credential[]>> = {
   trucking: [
     {
       id: "carrier",
+      layer: "licences_insurance",
       title: "Carrier authority & safety status",
       when: "Matched to vehicle type, weight, routes and jurisdiction",
       evidence:
@@ -79,6 +83,7 @@ const sectorEvidence: Partial<Record<Industry, Credential[]>> = {
     },
     {
       id: "fleet",
+      layer: "licences_insurance",
       title: "Vehicle, driver & cargo scope",
       when: "Evidence categories for the operation being reviewed",
       evidence:
@@ -88,6 +93,7 @@ const sectorEvidence: Partial<Record<Industry, Credential[]>> = {
   logistics: [
     {
       id: "logistics",
+      layer: "licences_insurance",
       title: "Broker, carrier or courier role",
       when: "Confirm the actual operating role first",
       evidence:
@@ -97,6 +103,7 @@ const sectorEvidence: Partial<Record<Industry, Credential[]>> = {
   passenger: [
     {
       id: "passenger",
+      layer: "licences_insurance",
       title: "Passenger-service operating authority",
       when: "According to service, vehicle and location",
       evidence:
@@ -106,6 +113,7 @@ const sectorEvidence: Partial<Record<Industry, Credential[]>> = {
   financial: [
     {
       id: "financial-scope",
+      layer: "expertise_experience",
       title: "Advisor role, firm & service scope",
       when: "For every financial-services enquiry",
       evidence:
@@ -115,6 +123,7 @@ const sectorEvidence: Partial<Record<Industry, Credential[]>> = {
   "insurance-services": [
     {
       id: "insurance-licence",
+      layer: "licences_insurance",
       title: "Insurance licence & agency authority",
       when: "For the insurance classes and jurisdictions served",
       evidence:
@@ -125,6 +134,7 @@ const sectorEvidence: Partial<Record<Industry, Credential[]>> = {
   mortgage: [
     {
       id: "mortgage",
+      layer: "licences_insurance",
       title: "Mortgage role & registration",
       when: "Based on brokerage, agent or lender activity and jurisdiction",
       evidence:
@@ -135,6 +145,7 @@ const sectorEvidence: Partial<Record<Industry, Credential[]>> = {
   realestate: [
     {
       id: "realestate",
+      layer: "licences_insurance",
       title: "Real-estate service & licence scope",
       when: "According to local trading, rental or strata-management rules",
       evidence:
@@ -144,6 +155,7 @@ const sectorEvidence: Partial<Record<Industry, Credential[]>> = {
   accounting: [
     {
       id: "accounting",
+      layer: "licences_insurance",
       title: "Accounting services & professional claims",
       when: "Matched to bookkeeping, tax, accounting or assurance work",
       evidence:
@@ -153,6 +165,7 @@ const sectorEvidence: Partial<Record<Industry, Credential[]>> = {
   legal: [
     {
       id: "legal",
+      layer: "licences_insurance",
       title: "Legal profession & authorised scope",
       when: "Local regulator review required",
       evidence:
@@ -162,6 +175,7 @@ const sectorEvidence: Partial<Record<Industry, Credential[]>> = {
   health: [
     {
       id: "health",
+      layer: "licences_insurance",
       title: "Practitioner, profession & clinic scope",
       when: "Match the exact profession and location",
       evidence:
@@ -171,6 +185,7 @@ const sectorEvidence: Partial<Record<Industry, Credential[]>> = {
   engineering: [
     {
       id: "engineering",
+      layer: "licences_insurance",
       title: "Professional designation & practice authority",
       when: "For protected titles or regulated professional work",
       evidence:
@@ -180,6 +195,7 @@ const sectorEvidence: Partial<Record<Industry, Credential[]>> = {
   technology: [
     {
       id: "technology",
+      layer: "credentials_distinctions",
       title: "Service scope & claimed certifications",
       when: "Supporting evidence matched to your claims",
       evidence:
@@ -189,6 +205,7 @@ const sectorEvidence: Partial<Record<Industry, Credential[]>> = {
   retail: [
     {
       id: "products",
+      layer: "licences_insurance",
       title: "Products, operating role & regulated activities",
       when: "Supplier, manufacturer or seller requirements vary",
       evidence:
@@ -198,6 +215,7 @@ const sectorEvidence: Partial<Record<Industry, Credential[]>> = {
   personal: [
     {
       id: "personal",
+      layer: "credentials_distinctions",
       title: "Service, training & local permissions",
       when: "Matched to the activity offered",
       evidence:
@@ -209,6 +227,7 @@ export function credentialChecklist(industry: Industry, scope: Scope): Credentia
   const items: Credential[] = [
     {
       id: "identity",
+      layer: "business_registration",
       title: "Business identity",
       when: "For every business",
       evidence:
@@ -216,15 +235,31 @@ export function credentialChecklist(industry: Industry, scope: Scope): Credentia
     },
     {
       id: "insurance",
+      layer: "licences_insurance",
       title: "Relevant business insurance",
       when: "Evidence for an insurance claim on your profile",
       evidence:
         "Current evidence showing the named business or professional, covered activities and dates. Depending on the service, this may include commercial general liability, professional indemnity/errors and omissions, or vehicle/cargo coverage. The team will confirm relevant scope; no single policy covers every service.",
     },
+    {
+      id: "general-credentials",
+      layer: "credentials_distinctions",
+      title: "Credentials and distinctions you claim",
+      when: "For each relevant qualification, designation, membership or award",
+      evidence: "Record the named issuer, public reference, what the credential applies to and any validity or renewal dates. A general contracting or carpentry qualification does not authorise specialised electrical, gas or plumbing work.",
+    },
+    {
+      id: "work-examples",
+      layer: "expertise_experience",
+      title: "Dated examples of your work",
+      when: "For the capabilities you describe publicly",
+      evidence: "Prepare permission-cleared public project references. Identify the work you performed, the date and the source supporting it. Keep customer details and private project records out of the enquiry.",
+    },
   ];
   if (scope.workers)
     items.push({
       id: "workers",
+      layer: "licences_insurance",
       title: "Workers’ compensation status",
       when: "If applicable to your workforce and location",
       evidence:
@@ -235,6 +270,7 @@ export function credentialChecklist(industry: Industry, scope: Scope): Credentia
     items.push(
       {
         id: "food",
+        layer: "licences_insurance",
         title: "Food-service approval or operating permit",
         when: "For the food operation and location you actually use",
         evidence:
@@ -244,6 +280,7 @@ export function credentialChecklist(industry: Industry, scope: Scope): Credentia
       },
       {
         id: "foodsafe",
+        layer: "credentials_distinctions",
         title: "Food-safety training",
         when: "Where required for your operation",
         evidence:
@@ -254,6 +291,7 @@ export function credentialChecklist(industry: Industry, scope: Scope): Credentia
   if (scope.alcohol && ["catering", "events"].includes(industry))
     items.push({
       id: "alcohol",
+      layer: "licences_insurance",
       title: "Alcohol-service authorisation",
       when: "Only if you supply or serve alcohol",
       evidence:
@@ -264,6 +302,7 @@ export function credentialChecklist(industry: Industry, scope: Scope): Credentia
   if (["creative", "events"].includes(industry))
     items.push({
       id: "portfolio",
+      layer: "expertise_experience",
       title: "Portfolio & service scope",
       when: "Supporting evidence, not a professional licence",
       evidence:
@@ -272,6 +311,7 @@ export function credentialChecklist(industry: Industry, scope: Scope): Credentia
   if (scope.drone && ["creative", "events"].includes(industry))
     items.push({
       id: "drone",
+      layer: "licences_insurance",
       title: "Drone operating credentials",
       when: "Only for drone services",
       evidence:
@@ -281,6 +321,7 @@ export function credentialChecklist(industry: Industry, scope: Scope): Credentia
   if (["electrical", "gas"].includes(industry) || scope.regulated)
     items.push({
       id: "regulated",
+      layer: "licences_insurance",
       title: "Licence for regulated work",
       when: "For the specific work and jurisdiction",
       evidence:
@@ -290,6 +331,7 @@ export function credentialChecklist(industry: Industry, scope: Scope): Credentia
   if (["plumbing", "building"].includes(industry))
     items.push({
       id: "trade",
+      layer: "credentials_distinctions",
       title: "Relevant trade qualifications",
       when: "Where applicable to the work offered",
       evidence:
@@ -298,6 +340,7 @@ export function credentialChecklist(industry: Industry, scope: Scope): Credentia
   if (industry === "building" && scope.newHomes)
     items.push({
       id: "builder",
+      layer: "licences_insurance",
       title: "Residential builder licensing",
       when: "For work that falls within the local licensing rules",
       evidence:
@@ -307,6 +350,7 @@ export function credentialChecklist(industry: Industry, scope: Scope): Credentia
   if (["snow", "landscape", "cleaning"].includes(industry))
     items.push({
       id: "scope",
+      layer: "expertise_experience",
       title: "Service-specific coverage & training",
       when: "Matched to the services you offer",
       evidence:
@@ -318,6 +362,7 @@ export function credentialChecklist(industry: Industry, scope: Scope): Credentia
   if (["trucking", "logistics", "passenger"].includes(industry) && scope.usTransport)
     items.push({
       id: "us-transport",
+      layer: "licences_insurance",
       title: "US transport authority",
       when: "Only for relevant US operations",
       evidence:
@@ -327,6 +372,7 @@ export function credentialChecklist(industry: Industry, scope: Scope): Credentia
   if (["trucking", "logistics"].includes(industry) && scope.dangerousGoods)
     items.push({
       id: "dangerous-goods",
+      layer: "credentials_distinctions",
       title: "Dangerous-goods scope & training",
       when: "Only where your operation handles or transports these goods",
       evidence:
@@ -336,6 +382,7 @@ export function credentialChecklist(industry: Industry, scope: Scope): Credentia
   if (industry === "financial" && scope.investments)
     items.push({
       id: "investments",
+      layer: "licences_insurance",
       title: "Securities registration & permitted activity",
       when: "For investment advice or securities dealing, as applicable",
       evidence:
@@ -347,6 +394,7 @@ export function credentialChecklist(industry: Industry, scope: Scope): Credentia
   if (industry === "financial" && scope.financialTitles)
     items.push({
       id: "financial-title",
+      layer: "credentials_distinctions",
       title: "Planning designation & title eligibility",
       when: "For each professional title or designation claimed",
       evidence:
@@ -356,6 +404,7 @@ export function credentialChecklist(industry: Industry, scope: Scope): Credentia
   if (industry === "other")
     items.push({
       id: "review",
+      layer: "expertise_experience",
       title: "A checklist for your industry",
       when: "Team review needed",
       evidence:
