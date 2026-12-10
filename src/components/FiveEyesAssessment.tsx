@@ -113,6 +113,19 @@ export function FiveEyesAssessment() {
             </p>
           </article>
         </div>
+        <h3>Great reviews with licensing still unchecked</h3>
+        <p>
+          A fictional contractor has consistently positive public reviews about communication and
+          cleanup. Those reviews add track-record context. The reviewer has checked the insurance
+          scope with the insurer, while any applicable municipal operating licence or provincial
+          or state trade licence still needs a source check. The legal entity can be checked
+          separately against its registration record.
+        </p>
+        <p>
+          In this 4.5-eye example, Licences &amp; Insurance stays at a half eye while those checks
+          are pending. If every required check in that lens is still pending, that eye stays
+          empty. An unchecked licence leaves its status unknown.
+        </p>
         <h3>What a Google Maps listing tells you</h3>
         <p>
           Google’s video verification can accept a business permit, invoice or utility bill as
