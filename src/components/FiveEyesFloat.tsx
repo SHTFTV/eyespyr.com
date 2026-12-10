@@ -3,9 +3,10 @@ import { ArrowUpRight, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { FiveEyesCoverage } from "./FiveEyesCoverage";
 
+const dismissKey = "eyespyr-five-eyes-dismissed";
+
 export function FiveEyesFloat({ showBeta = false }: { showBeta?: boolean }) {
   const [visible, setVisible] = useState(true);
-  const dismissKey = showBeta ? "eyespyr-five-eyes-home-dismissed" : "eyespyr-five-eyes-review-dismissed";
 
   useEffect(() => {
     try {
@@ -13,7 +14,7 @@ export function FiveEyesFloat({ showBeta = false }: { showBeta?: boolean }) {
     } catch {
       // Dismissal still works on the current page without storage.
     }
-  }, [dismissKey]);
+  }, []);
 
   function dismiss() {
     setVisible(false);

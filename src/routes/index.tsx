@@ -1,6 +1,5 @@
 import { PartnerBanners } from "@/components/PartnerBanners";
 import { JournalCarousel } from "@/components/JournalCarousel";
-import { FiveEyesFloat } from "@/components/FiveEyesFloat";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Award, BriefcaseBusiness, Building2, FileCheck2, Pause, Play, RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -105,7 +104,6 @@ function Home() {
           <small>Private uploads are in preparation. Search rankings and AI citations are not guaranteed.</small>
         </div>
       </section>
-      <FiveEyesFloat showBeta />
       <EvidenceBands ids={["protection"]} />
       <section className="eye-evidence">
         <div className="eye-section-head">
