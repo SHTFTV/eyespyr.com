@@ -1,3 +1,5 @@
+import { PartnerBanners } from "@/components/PartnerBanners";
+import { Fragment } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { EvidencePage, evidenceHead } from "@/components/EvidencePage";
 import guide from "@/content/evidence-vault.txt?raw";
@@ -35,7 +37,7 @@ export const Route = createFileRoute("/evidence-vault")({
 
 function VaultGuide() {
   return (
-    <EvidencePage eyebrow="The golden key to the trust layer" title={title} intro={description}>
+    <EvidencePage eyebrow="The golden key to the trust layer" title={title} intro={description} banners={false}>
       <div className="eye-legacy-copy">
         <nav className="eye-review-band" aria-label="Vault guide chapters">
           <h2>In this guide</h2>
@@ -44,11 +46,14 @@ function VaultGuide() {
           </ul>
         </nav>
         {chapters.map(({ heading, id, body }) => (
-          <section className="eye-review-band" id={id} key={id}>
+          <Fragment key={id}>
+          {id === "seo-starts-with-a-consistent-identity" && <PartnerBanners />}
+          <section className="eye-review-band" id={id}>
             <h2>{heading}</h2>
             {body.map((paragraph) => <p key={paragraph.slice(0, 32)}>{paragraph}</p>)}
             {references[id]?.map(({ label, url }) => <p key={url}><a href={url}>{label}</a></p>)}
           </section>
+          </Fragment>
         ))}
         <section className="eye-review-band">
           <h2>See how it applies to your business</h2>

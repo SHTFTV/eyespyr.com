@@ -117,3 +117,9 @@ The preview can illustrate 4.5 and 5 eyes as source-check coverage across the fi
 The planned vault is for authorised business users and assigned reviewers with access scoped to the case. Keep original documents and sensitive details private. For discovery, publish approved, redacted claim summaries with public source links where available, named issuers, scope, dates and granular review status. Google Search and general-purpose AI assistants use that public layer. Any future authorised AI integration must use an authenticated, revocable interface scoped to approved fields and must log access.
 
 InsuranceBrokers.io is the proposed first power partner for a contractor-first pilot. Broker introductions can bring businesses into the process. Any broker-supplied statement applies to its named scope, and EyeSpyR retains its evidence decisions and platform control. The partnership and private vault uploads remain in preparation.
+
+## Evergreen legacy pages and beta access
+
+Each permanent editorial guide targets at least 5,800 words of useful, topic-specific copy. Apply an internal editorial review for SEO, AEO, GEO, E-E-A-T and AI readability. Check source attribution, firsthand examples or clearly labelled illustrations, the claim’s scope and dates, durable headings, public canonical metadata, internal discovery, privacy, and current feature status. Where a source is available, link to it close to the claim. Search and AI placement are never guaranteed. The editorial review is an internal standard.
+
+TALC.tv and Industry Army Marketing can be introduced in slim editorial dividers. TALC concerns real project storytelling with permission; IAM concerns separately agreed website and discovery work. Match the promise to the approved scope. The checklist remains free. The proposed beta price is $10, with terms and checkout still in preparation. Payment does not influence evidence status.

@@ -1,3 +1,4 @@
+import { PartnerBanners } from "@/components/PartnerBanners";
 import { JournalCarousel } from "@/components/JournalCarousel";
 import { FiveEyesFloat } from "@/components/FiveEyesFloat";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -49,7 +50,7 @@ function HomeHero() {
             <Link to="/verify-business">Prepare your business checklist</Link>
             <Link to="/beta-interest">Ask about the beta</Link>
           </div>
-          <p className="eye-availability">We’re reviewing beta interest from a small group of operating businesses. Industry checklists are available now.</p>
+          <p className="eye-availability">Industry checklists are free. We’re reviewing interest in <Link to="/pricing">planned $10 beta access</Link>.</p>
         </div>
         <figure className="eye-film" data-playing={playing}>
           <video ref={film} muted loop playsInline preload="metadata" poster="/markett/hero-v1.webp"
@@ -126,16 +127,7 @@ function Home() {
       </section>
       <EvidenceBands ids={["brand"]} />
       <JournalCarousel />
-      <section className="eye-talc" aria-labelledby="eye-talc-heading">
-        <div>
-          <p className="eye-kicker">TALC.tv</p>
-          <h2 id="eye-talc-heading">Spread your message.</h2>
-          <p>Bring TALC a real project, photos, video and the story behind the work. Explore where to share it with audiences interested in what you do.</p>
-          <a className="acid-btn" href="https://talc.tv/">Explore TALC.tv</a>
-        </div>
-        <img src="https://talc.tv/markett/editorial-workshop-v2.webp" width="1536" height="864"
-          alt="TALC illustration of a film crew documenting a craftsperson’s workshop." loading="lazy" />
-      </section>
+      <div className="eye-home-partners"><PartnerBanners /></div>
       <section className="eye-close">
         <img src="/brand/eyespyr-mark.webp" width="80" height="80" alt="" loading="lazy" />
         <div><p className="eye-kicker">Start with what you can support</p><h2>Put your business on a firmer foundation.</h2><p>Choose your industry and prepare the evidence that matters.</p></div>
