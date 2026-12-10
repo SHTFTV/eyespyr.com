@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { journalPublicationStatus, scheduledJournalImage } from "./lib/scheduled-journal.server";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -47,9 +48,26 @@ function isH3SwallowedErrorBody(body: string): boolean {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      const { pathname } = new URL(request.url);
+      if (request.method === "GET" && pathname === "/api/journal/status") {
+        return Response.json(journalPublicationStatus(), { headers: { "Cache-Control": "no-store" } });
+      }
+      const image = /^\/journal-media\/([a-z0-9]+(?:-[a-z0-9]+)*)\.jpg$/.exec(pathname);
+      if (image && (request.method === "GET" || request.method === "HEAD")) {
+        const response = scheduledJournalImage(image[1]);
+        return request.method === "HEAD"
+          ? new Response(null, { status: response.status, headers: response.headers })
+          : response;
+      }
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      const normalized = await normalizeCatastrophicSsrResponse(response);
+      if (pathname === "/" || /^\/journal(?:\/|$)/.test(pathname)) {
+        const headers = new Headers(normalized.headers);
+        headers.set("Cache-Control", "no-store");
+        return new Response(normalized.body, { status: normalized.status, headers });
+      }
+      return normalized;
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {

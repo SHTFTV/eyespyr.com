@@ -6,8 +6,11 @@ import { useEffect, useRef, useState } from "react";
 import { EvidenceBands } from "@/components/EvidenceBands";
 import { evidenceHead } from "@/components/EvidencePage";
 import { SiteLayout } from "@/components/SiteLayout";
+import { loadScheduledJournalCards } from "@/lib/scheduled-journal.functions";
 
 export const Route = createFileRoute("/")({
+  loader: () => loadScheduledJournalCards(),
+  preloadStaleTime: 0,
   head: () => evidenceHead("/", "Your source of truth for business verification",
     "EyeSpyR helps businesses organise registration, licences, insurance, certifications and professional designations into checkable evidence. Contractors first."),
   component: Home,
@@ -86,6 +89,7 @@ function HomeHero() {
 }
 
 function Home() {
+  const scheduled = Route.useLoaderData();
   return (
     <SiteLayout>
       <HomeHero />
@@ -124,7 +128,7 @@ function Home() {
         <Link to="/network">Explore industries</Link>
       </section>
       <EvidenceBands ids={["brand"]} />
-      <JournalCarousel />
+      <JournalCarousel scheduled={scheduled} />
       <div className="eye-home-partners"><PartnerBanners /></div>
       <section className="eye-close">
         <img src="/brand/eyespyr-mark.webp" width="80" height="80" alt="" loading="lazy" />

@@ -1,11 +1,10 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { journalPosts } from "./ContentJournal";
+import { journalPosts, type JournalCard } from "./ContentJournal";
 
 const publicationDate = new Intl.DateTimeFormat("en-CA", { dateStyle: "medium", timeZone: "UTC" });
-const posts = [...journalPosts].sort((first, second) => second.date.localeCompare(first.date));
-
-export function JournalCarousel() {
+export function JournalCarousel({ scheduled }: { scheduled: JournalCard[] }) {
+  const posts = [...scheduled, ...journalPosts].sort((first, second) => second.date.localeCompare(first.date));
   const trackRef = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState({ start: true, end: false });
 

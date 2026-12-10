@@ -1,10 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { getRequest } from "@tanstack/react-start/server";
 import { vaultJournalPosts } from "@/content/vault-journal";
 import { vaultPages } from "@/content/vault-pages";
 import campaignJournal from "@/components/campaign-journal";
 
-const FALLBACK_ORIGIN = "https://eyespyr.com";
+const BASE_URL = "https://www.eyespyr.com";
 
 interface SitemapEntry {
   path: string;
@@ -12,29 +11,18 @@ interface SitemapEntry {
   priority?: string;
 }
 
-function originFromRequest(): string {
-  try {
-    const req = getRequest();
-    const proto = req.headers.get("x-forwarded-proto") ?? "https";
-    const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host");
-    if (host) return `${proto}://${host}`;
-  } catch {
-    /* no request context */
-  }
-  return FALLBACK_ORIGIN;
-}
-
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
-        const BASE_URL = originFromRequest();
+        const { releasedJournalCards } = await import("@/lib/scheduled-journal.server");
 
         const entries: SitemapEntry[] = [
           { path: "/evidence-vault", changefreq: "monthly", priority: "0.9" },
           ...Object.values(vaultPages).map(({ path }) => ({ path })),
           ...vaultJournalPosts.map((post) => ({ path: `/journal/${post.slug}` })),
           ...campaignJournal.map((post) => ({ path: `/journal/${post.slug}/` })),
+          ...releasedJournalCards().map((post) => ({ path: `/journal/${post.slug}/` })),
           { path: "/beta-interest", changefreq: "monthly", priority: "0.8" },
           { path: "/journal/check-business-social-profiles-project-evidence/" },
           { path: "/business-review", changefreq: "monthly", priority: "0.8" },
@@ -82,7 +70,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         return new Response(xml, {
           headers: {
             "Content-Type": "application/xml",
-            "Cache-Control": "public, max-age=3600",
+            "Cache-Control": "no-store",
           },
         });
       },

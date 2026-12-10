@@ -1,10 +1,11 @@
 import entries from "./campaign-journal.json";
 
-interface CampaignArticle {
+export interface CampaignArticle {
   slug: string;
   title: string;
   description: string;
   date: string;
+  publishedAt?: string;
   image: string;
   shareImage: string;
   imageAlt: string;
