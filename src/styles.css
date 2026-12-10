@@ -443,3 +443,52 @@ footer a:hover { color: var(--acid); }
 @media (max-width: 47rem) {
   .eye-talc { grid-template-columns: 1fr; }
 }
+
+.eye-five-float {
+  width: min(18.5rem, calc(100% - 2rem));
+  background: linear-gradient(135deg, #233328, #14221a 62%);
+}
+
+.eye-five-float__heading {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  margin-bottom: .25rem;
+}
+
+.eye-five-float__symbol {
+  display: grid;
+  flex: none;
+  width: 2.65rem;
+  height: 2.65rem;
+  place-items: center;
+  border: 1px solid #a6c28a8f;
+  border-radius: 50%;
+  background: #14221a;
+  color: var(--acid);
+}
+
+.eye-five-float__heading strong,
+.eye-five-float__heading div > span {
+  display: block;
+}
+
+.eye-five-float__heading strong {
+  color: #f3f8eb;
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.eye-five-float__heading div > span {
+  color: #c5d3c1;
+  font-size: .78rem;
+}
+
+.eye-five-float :is(a, button):focus-visible {
+  outline: 2px solid var(--acid);
+  outline-offset: 2px;
+}
+
+#five-eyes-assessment {
+  scroll-margin-top: 5rem;
+}

@@ -1,5 +1,6 @@
+import { FiveEyesFloat } from "@/components/FiveEyesFloat";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Award, BriefcaseBusiness, Building2, FileCheck2, Pause, Play, RotateCcw, X } from "lucide-react";
+import { Award, BriefcaseBusiness, Building2, FileCheck2, Pause, Play, RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { EvidenceBands } from "@/components/EvidenceBands";
 import { evidenceHead } from "@/components/EvidencePage";
@@ -83,46 +84,11 @@ function HomeHero() {
   );
 }
 
-const betaDismissKey = "eyespyr-beta-card-dismissed";
-
-function BetaCard() {
-  const [visible, setVisible] = useState(true);
-  useEffect(() => {
-    try {
-      setVisible(sessionStorage.getItem(betaDismissKey) !== "1");
-    } catch {
-      // Dismissal still works for this page if storage is unavailable.
-    }
-  }, []);
-
-  function dismiss() {
-    setVisible(false);
-    try {
-      sessionStorage.setItem(betaDismissKey, "1");
-    } catch {
-      // The current page is already updated.
-    }
-  }
-
-  if (!visible) return null;
-
-  return (
-    <aside className="eye-beta-card" aria-label="EyeSpyR beta invitation">
-      <button type="button" className="eye-beta-dismiss" aria-label="Dismiss beta invitation" onClick={dismiss}>
-        <X size={19} aria-hidden="true" />
-      </button>
-      <span className="eye-beta-badge"><span aria-hidden="true" />Beta</span>
-      <p>Join the EyeSpyR beta</p>
-      <Link to="/beta-interest">Tell us about your business <span aria-hidden="true">↗</span></Link>
-    </aside>
-  );
-}
-
 function Home() {
   return (
     <SiteLayout>
       <HomeHero />
-      <BetaCard />
+      <FiveEyesFloat showBeta />
       <section className="eye-evidence">
         <div className="eye-section-head">
           <div><p className="eye-kicker">Start with the record</p><h2>Make the important<br />details checkable.</h2></div>
