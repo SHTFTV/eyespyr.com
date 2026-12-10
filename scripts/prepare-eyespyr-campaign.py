@@ -14,6 +14,10 @@ from zoneinfo import ZoneInfo
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 WORD = re.compile(r"\b[\w]+(?:['’][\w]+)*\b", re.UNICODE)
 LEDGER = Path("src/components/campaign-journal.json")
+FIRST_BATCH_SLOT = 2
+BATCH_SIZE = 50
+LAST_BATCH_SLOT = FIRST_BATCH_SLOT + BATCH_SIZE - 1
+RELEASE_INTERVAL = timedelta(hours=4)
 
 
 def read_json(path):
@@ -127,6 +131,9 @@ def collect_article(row, ready_dir):
 
 def report(repo, queue_path, ready_dir, now, write, last_live_at=None):
     rows = read_queue(queue_path)
+    batch = [row for row in rows if FIRST_BATCH_SLOT <= row["slot"] <= LAST_BATCH_SLOT]
+    if len(batch) != BATCH_SIZE or any(row["id"] != f"eyespyr-{row['slot']:03d}" for row in batch):
+        raise ValueError("The 50-post batch must match EyeSpyR campaign IDs 002 through 051")
     ledger_path = repo / LEDGER
     ledger = read_json(ledger_path)
     ids = {post["campaignId"] for post in ledger}
@@ -143,10 +150,14 @@ def report(repo, queue_path, ready_dir, now, write, last_live_at=None):
     result = {
         "queueCount": len(rows),
         "ledgerCount": len(ledger),
+        "batchCount": len(batch),
+        "batchStagedCount": sum(row["id"] in ids for row in batch),
         "releaseHour": release_hour,
         "published": False,
         "blocked": [],
     }
+    if result["batchStagedCount"] == BATCH_SIZE:
+        return {**result, "status": "campaign-batch-complete"}
     if any(post.get("releaseHour") == release_hour for post in ledger):
         return {**result, "status": "hour-already-staged"}
     if ledger:
@@ -154,15 +165,15 @@ def report(repo, queue_path, ready_dir, now, write, last_live_at=None):
             return {**result, "status": "awaiting-latest-production-proof"}
         if last_live_at.tzinfo is None or last_live_at > now:
             raise ValueError("Latest verified production timestamp must be a past timezone-aware instant")
-        next_release = last_live_at + timedelta(hours=1)
+        next_release = last_live_at + RELEASE_INTERVAL
         if now < next_release:
             return {
                 **result,
-                "status": "one-hour-production-cooldown",
+                "status": "four-hour-production-cooldown",
                 "nextReleaseAt": next_release.astimezone(timezone.utc).isoformat(),
             }
 
-    for row in rows:
+    for row in batch:
         slug = row["slug"]
         if row["id"] in ids or slug in slugs:
             continue
