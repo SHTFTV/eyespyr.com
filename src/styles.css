@@ -520,3 +520,9 @@ footer a:hover { color: var(--acid); }
 #five-eyes-assessment {
   scroll-margin-top: 5rem;
 }
+
+.eye-band img[src$="/protection-layer-v2.jpg"] {
+  aspect-ratio: 1600 / 666;
+  object-fit: contain;
+  background: #0b1910;
+}
