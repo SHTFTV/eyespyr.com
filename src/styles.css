@@ -465,23 +465,35 @@ footer a:hover { color: var(--acid); }
 
 .eye-coverage__icons {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.25rem;
-  color: #169e86;
+  margin-bottom: 0.2rem;
 }
 
 .eye-coverage__icon {
-  position: relative;
-  display: inline-flex;
+  display: grid;
+  place-items: center;
+  width: 1.95rem;
+  height: 1.65rem;
+  border: 1px solid #537267;
+  border-radius: 0.45rem;
+  background: #142720;
+  color: #7d9b8d;
+}
+
+.eye-coverage__icon svg {
+  grid-area: 1 / 1;
 }
 
 .eye-coverage__fill {
-  position: absolute;
-  inset: 0;
-  fill: currentColor;
+  color: #baf878;
+  fill: #294b31;
+  filter: drop-shadow(0 0 3px #a2f56d55);
 }
 
 .eye-coverage__fill circle {
-  stroke: #f4fffc;
+  fill: #baf878;
+  stroke: #d9ffb6;
 }
 
 .eye-five-float__heading strong,

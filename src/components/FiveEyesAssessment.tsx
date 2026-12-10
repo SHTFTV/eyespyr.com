@@ -126,9 +126,10 @@ export function FiveEyesAssessment() {
           are pending. If every required check in that lens is still pending, that eye stays
           empty. An unchecked licence leaves its status unknown.
         </p>
-        <h3>What a Google Maps listing tells you</h3>
+        <h3>Eye spy a pin. Who checked the paperwork?</h3>
         <p>
-          Google’s video verification can accept a business permit, invoice or utility bill as
+          A business can appear on Google Maps without showing Google a business licence.
+          For video verification, Google can accept an invoice or utility bill as
           evidence that someone represents the business. EyeSpyR’s review framework records
           trade licences and insurance separately, with the issuer, covered work and dates.
           {" "}<a href="https://support.google.com/business/answer/14271705?hl=en">Google’s video verification requirements</a>
