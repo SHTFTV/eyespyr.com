@@ -70,16 +70,24 @@ const examples = [
   },
 ] satisfies { title: string; detail: string; item: EvidenceItem; findings: TrackRecordFinding[] }[];
 
+const sourceExamples: Record<string, string> = {
+  business_registration: "Government registries and municipal business records establish who the business is.",
+  licences_insurance: "Municipal or trade licensing bodies and insurers can confirm the scope and dates of the work or coverage.",
+  credentials_distinctions: "Professional regulators, trade bodies and training providers can confirm a named credential or distinction.",
+  expertise_experience: "Dated projects, public social posts and outside references from clients, suppliers or other businesses can help establish who did what.",
+  track_record: "Public reviews, independent third-party reports, official records and the business’s responses help put its track record in context.",
+};
+
 export function FiveEyesAssessment() {
   return (
     <section id="five-eyes-assessment" aria-labelledby="five-eyes-assessment-title">
       <div className="eye-review-band">
         <p className="eye-kicker">Assessment framework · preview</p>
-        <h2 id="five-eyes-assessment-title">What Five Eyes looks at</h2>
+        <h2 id="five-eyes-assessment-title">Five Eyes of Approval</h2>
         <p>
           Each of the four evidence layers keeps its own status. The fifth lens looks at track
           record and open issues. The assessment uses dated sources and applies to specific work,
-          jurisdictions and time periods.
+          jurisdictions and time periods. The examples below show where each source fits.
         </p>
       </div>
       <div className="eye-info-grid">
@@ -87,6 +95,7 @@ export function FiveEyesAssessment() {
           <article key={id}>
             <h3>{title}</h3>
             <p>{detail}</p>
+            <p>{sourceExamples[id]}</p>
           </article>
         ))}
       </div>

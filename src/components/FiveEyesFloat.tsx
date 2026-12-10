@@ -33,7 +33,7 @@ export function FiveEyesFloat({ showBeta = false }: { showBeta?: boolean }) {
       </button>
       <div className="eye-five-float__heading">
         <div>
-          <strong>Five Eyes</strong>
+          <strong>Five Eyes of Approval</strong>
           <span>Assessment preview</span>
         </div>
       </div>
