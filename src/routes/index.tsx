@@ -43,7 +43,7 @@ function HomeHero() {
         <div className="eye-hero-copy">
           <p className="eye-kicker">Business identity · Checkable expertise</p>
           <h1 id="home-title">Business verification starts with <em>evidence.</em></h1>
-          <p className="eye-intro">Bring business registration, licences, insurance and professional credentials into one clear record. Know what was checked, when and by whom.</p>
+          <p className="eye-intro">EyeSpyR helps contractors and other businesses organise registration, licences, insurance and credentials into one evidence record. See what’s ready, what needs checking and what you can show a customer before they hire you.</p>
           <div className="eye-actions">
             <Link to="/verify-business">Prepare your business checklist</Link>
             <Link to="/beta-interest">Ask about the beta</Link>
@@ -94,7 +94,7 @@ function Home() {
           <h2 id="evidence-vault-title">Your credentials stay private. Your evidence can be found.</h2>
           <p>Keep original licences, registrations, insurance policies and professional credentials in a private vault for authorised review. Public access is limited to approved summaries.</p>
           <p>Those summaries give search engines and AI assistants clear facts they can reference about your business, including the source, scope, date and status of each check. That supports SEO, answer engine optimisation (AEO) and generative engine optimisation (GEO).</p>
-          <Link to="/trust-layer">See the source-of-truth framework</Link>
+          <Link to="/verify-business">Prepare your business checklist</Link>
         </div>
         <div className="eye-profile">
           <p className="eye-kicker">Public evidence summary · Example only</p><h3>What search and AI can read</h3>
