@@ -2,7 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
-import { journalPublicationStatus, scheduledJournalImage } from "./lib/scheduled-journal.server";
+import { journalFeed, journalPublicationStatus, scheduledJournalImage } from "./lib/scheduled-journal.server";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -49,6 +49,11 @@ export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
       const { pathname } = new URL(request.url);
+      if ((request.method === "GET" || request.method === "HEAD") && pathname === "/rss.xml") {
+        return new Response(request.method === "HEAD" ? null : journalFeed(), {
+          headers: { "Content-Type": "application/rss+xml; charset=utf-8", "Cache-Control": "no-store" },
+        });
+      }
       if (request.method === "GET" && pathname === "/api/journal/status") {
         return Response.json(journalPublicationStatus(), { headers: { "Cache-Control": "no-store" } });
       }

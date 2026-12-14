@@ -15,7 +15,7 @@ test("legacy and public-key releases share one clock, including recovery after m
   process.env.EYESPYR_JOURNAL_RELEASE_KEY = key;
   const run = (id, time, material) => {
     const publishedAt = new Date(time).toISOString();
-    const item = {id, publishedAt, article:{campaignId:id, slug:id, publishedAt},imageBase64:"YWJj"};
+    const item = {id, publishedAt, article:{campaignId:id, slug:id, publishedAt,title:"A & B",description:"<guide>"},imageBase64:"YWJj"};
     writeFileSync(join(root,"in"), JSON.stringify([item]));
     writeFileSync(join(root,"key"),material);
     execFileSync(process.execPath, ["scripts/seal-reviewed-journal.mjs",join(root,"in"),join(root,"key"),dir,"--catch-up"],{stdio:"pipe"});
@@ -45,5 +45,9 @@ test("legacy and public-key releases share one clock, including recovery after m
   assert.equal(site.scheduledJournalImage("eyespyr-005").status,404);
   assert.equal(site.scheduledJournalImage("eyespyr-003").status,200);
   assert.equal(site.releasedJournalCards()[0].slug,"eyespyr-004");
+  assert.match(site.journalFeed(), /A &amp; B/);
+  assert.match(site.journalFeed(), /&lt;guide&gt;/);
+  assert.doesNotMatch(site.journalFeed(), /eyespyr-005/);
+  assert.equal(site.journalFeed().match(/<item>/g).length,3);
   assert.throws(()=>run("eyespyr-004",now+2*step-60000,pub));
 });

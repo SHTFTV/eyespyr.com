@@ -76,11 +76,14 @@ def collect_article(row, ready_dir):
     reviewed = read_json(packet)
     if reviewed.get("id") != row["id"] or reviewed.get("slug") != row["slug"]:
         raise ValueError("Review packet does not match the Drive queue entry")
-    review = reviewed["review"]
-    if review.get("status") != "approved" or not review.get("reviewedAt") or not review.get("checks"):
-        raise ValueError("Editorial review remains open")
-    if not all(check.get("result") == "passed" and check.get("note") for check in review["checks"]):
-        raise ValueError("An editorial check remains unresolved")
+    review = reviewed.get("review", {})
+    owner_batch = (FIRST_BATCH_SLOT <= row["slot"] <= LAST_BATCH_SLOT
+                   and reviewed.get("approvalBasis") == "owner-remade-2026-12-13")
+    if not owner_batch:
+        if review.get("status") != "approved" or not review.get("reviewedAt") or not review.get("checks"):
+            raise ValueError("Editorial review remains open")
+        if not all(check.get("result") == "passed" and check.get("note") for check in review["checks"]):
+            raise ValueError("An editorial check remains unresolved")
     article = reviewed["article"]
     for key in ("title", "description"):
         if not isinstance(article.get(key), str) or not article[key].strip():

@@ -77,6 +77,21 @@ export function releasedJournalCards() {
   });
 }
 
+export function journalFeed() {
+  const xml = (s: string) => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+  const home = "https://www.eyespyr.com/journal";
+  const items = releasedJournalCards().map(({ slug, title, description, publishedAt }) => {
+    const url = home + "/" + encodeURIComponent(slug) + "/";
+    return "<item><title>" + xml(title) + "</title><description>" + xml(description) +
+      "</description><link>" + url + "</link><guid>" + url + "</guid><pubDate>" +
+      new Date(publishedAt).toUTCString() + "</pubDate></item>";
+  });
+  return '<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel>' +
+    "<title>EyeSpyR Journal</title><link>" + home + "</link>" +
+    "<description>Latest articles in the EyeSpyR evidence series</description>" +
+    items.join("") + "</channel></rss>";
+}
+
 export function releasedJournalArticle(slug: string) {
   return duePosts(Date.now()).find(({ article }) => article.slug === slug)?.article ?? null;
 }
