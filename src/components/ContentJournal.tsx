@@ -18,6 +18,8 @@ export interface JournalCard {
 export interface JournalArticle extends JournalCard {
   shareImage?: string;
   imageCredit?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   guidePath?: string;
   sections: string[][];
   faq?: { question: string; answer: string }[];

@@ -115,14 +115,16 @@ def collect_article(row, ready_dir):
     raw = source_image.read_bytes()
     if hashlib.sha256(raw).hexdigest() != media["sha256"]:
         raise ValueError("The featured image differs from the reviewed asset")
-    if jpeg_dimensions(raw) != (1200, 630):
-        raise ValueError("Featured image must match the journal's 1200 × 630 JPEG metadata")
+    width, height = jpeg_dimensions(raw)
+    if (width, height) not in ((1200, 630), (1600, 900)):
+        raise ValueError("Featured image must match the journal's 1200 × 630 or 1600 × 900 JPEG layouts")
     return {
         "slug": row["slug"],
         "title": article["title"],
         "description": article["description"],
         "image": f"/journal/{row['slug']}.jpg",
         "shareImage": f"/journal/{row['slug']}.jpg",
+        "imageWidth": width, "imageHeight": height,
         "imageAlt": media["alt"],
         "imageCredit": media["credit"],
         "sections": sections,
