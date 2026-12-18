@@ -14,6 +14,9 @@ export function VaultLegacyPage({ page }: { page: (typeof vaultPages)[keyof type
         ))}
         <section className="eye-review-band">
           <h2>Keep reading</h2>
+          {page.path === "/professional-services" && (
+            <p><Link to="/insurance-brokers">Check broker licences, E&amp;O and professional indemnity evidence</Link></p>
+          )}
           <p><a href={`/journal/${page.post}`}>Read the worked example in the EyeSpyR Journal</a></p>
           <p><Link to="/evidence-vault">Read the EyeSpyR evidence vault guide</Link></p>
         </section>

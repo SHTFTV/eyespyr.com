@@ -23,6 +23,8 @@ const TITLE = "Accreditation Verification Vault & Free Checklist — EyeSpyR";
 const DESC =
   "Preview the EyeSpyR accreditation verification vault for LLMs and search engines. Build a free credential checklist and add renewal dates to your calendar.";
 export const Route = createFileRoute("/verify-business")({
+  validateSearch: (search: Record<string, unknown>): { industry?: "insurance-services" } =>
+    search.industry === "insurance-services" ? { industry: "insurance-services" } : {},
   head: () => ({
     meta: [
       { title: TITLE },
@@ -59,9 +61,10 @@ const emptyScope: Scope = {
 };
 const recipient = "partnerships@industryarmymarketing.com";
 function VerifyBusiness() {
-  const [industry, setIndustry] = useState<Industry>("building");
+  const preset = Route.useSearch().industry;
+  const [industry, setIndustry] = useState<Industry>(preset ?? "building");
   const [scope, setScope] = useState<Scope>(emptyScope);
-  const [location, setLocation] = useState("bc");
+  const [location, setLocation] = useState(preset ? "other" : "bc");
   const [draft, setDraft] = useState("");
   const checklist = credentialChecklist(industry, scope);
   const industryLabel = industries.find(([id]) => id === industry)?.[1];
@@ -155,6 +158,14 @@ function VerifyBusiness() {
                 ))}
               </select>
             </label>
+            {industry === "insurance-services" && (
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                Keep the firm’s permissions and professional liability cover separate.{" "}
+                <a href="/insurance-brokers" className="underline underline-offset-4" target="_blank" rel="noreferrer">
+                  Open the broker and E&amp;O guide ↗
+                </a>
+              </p>
+            )}
             <div className="grid gap-5 sm:grid-cols-2">
               <label>
                 Where do you operate?
@@ -343,16 +354,24 @@ function VerifyBusiness() {
                         <h3 className="text-lg font-bold">{item.title}</h3>
                         <p className="mt-1 text-sm text-[color:var(--acid)]">{item.when}</p>
                         <p className="mt-3 leading-relaxed text-muted-foreground">
-                          {item.evidence}
+                          {industry === "insurance-services" && item.id === "insurance"
+                            ? "For errors and omissions (E&O) or professional indemnity cover, check the named firm, issuer, activities, territory and policy period. Keep certificates and policy numbers private."
+                            : item.evidence}
                         </p>
-                        {item.source && (
+                        {item.id === "insurance-licence" && (
+                          <a className="mr-4 mt-3 inline-block underline underline-offset-4"
+                            href="/insurance-brokers#registers" target="_blank" rel="noreferrer">
+                            Find your market’s register ↗
+                          </a>
+                        )}
+                        {item.source && (item.id !== "insurance-licence" || location === "bc") && (
                           <a
                             className="mt-3 inline-block underline underline-offset-4"
                             href={item.source}
                             target="_blank"
                             rel="noreferrer"
                           >
-                            Official guidance ↗
+                            {item.id === "insurance-licence" ? "Insurance Council of BC" : "Official guidance"} ↗
                           </a>
                         )}
                         <label className="mt-4 block text-sm">

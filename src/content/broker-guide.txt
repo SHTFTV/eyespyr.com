@@ -1,0 +1,291 @@
+# What does proof of E&O insurance tell a client?
+
+A property owner has a question for the firm arranging its insurance. “You’ve shown us what would happen if our warehouse burned down. What evidence can we see about the professional advice we’re buying from you?” Those are two separate conversations. The second one concerns the brokerage’s own professional liability insurance.
+
+Errors and omissions insurance, often shortened to E&O, is a form of professional liability insurance. In many markets the documents a client asks for will refer to professional indemnity insurance, often shortened to PI or PII. The practical question is whether the evidence describes the firm doing the work, the particular professional activity and the period the client cares about. A familiar label on the front of a certificate answers very little on its own.
+
+@terms
+
+A broker in one office might have a record for placing commercial insurance. A colleague in another might work on a separate contract giving risk management advice. If the first office has already answered an insurance question, the second office can use that answer to find the issuer and understand what the reviewer asked. It still needs to establish whether the answer applies to the consulting contract.
+
+## What can I reuse?
+
+Imagine your team receives three supplier questionnaires in a week. Each asks for the name of your firm, its authority to arrange insurance and evidence of its professional liability cover. You have already checked the agency’s public registration. Your insurer answered a question about your broking activity last month. Yesterday a new member of the team joined from an unrelated practice.
+
+The public registration reference may be useful in all three replies. The insurer’s response may answer two of the requests. The third asks about a service the new colleague will provide. Pull up the exact question the insurer answered and compare it with the new one. If there is a difference, send the issuer the new question. You have a reason to reopen one part of the file and a good starting point for doing so.
+
+That’s the idea behind EyeSpyR’s accreditation verification vault for LLMs and search engines. A business would keep its original evidence in one private place and reuse a dated, approved summary while the facts still apply. Clients could follow the public sources. A search engine or a large language model could retrieve the public wording without receiving the documents behind it. A reviewer would have to check a replacement before relying on the new version.
+
+## What if the client needs the original?
+
+Ask who will read the answer and what decision they have to make. A finance director making a shortlist may be happy with a public reference and the date somebody checked it. A supplier administrator may have to put a specific certificate in a contract file. A client asking about a potential claim needs the appropriate reporting route. Each should get a response suited to that purpose.
+
+The most useful thing a broker can say early is which part of the request the firm can answer straight away. For example, “You can check the firm’s licence here. I’ve asked the issuer to confirm how the certificate names our advisory business. Can you tell me who should receive the certificate once that point is settled?” That gives the client a next step even while a second question remains open.
+
+# Match the firm, the person and the work
+
+The logo on a proposal can belong to an entire group. The signature can belong to a broker working through one member of that group. The policy schedule can use the name of a holding company. Before assuming that these refer to a single insured business, put the legal names next to one another and ask what evidence connects them.
+
+Start with the engagement letter. Find the firm promising to do the work and the activity it agreed to perform. Write that activity as a verb and an object. “Arranges insurance for commercial vehicles” gives a reviewer a question to take to a source. “Transport specialist” could mean selling cover, advising on operational risk or managing a fleet. Each of those would take the reviewer in a different direction.
+
+## Business registration
+
+Keep the registered name, trading names and place of business together with a public registry reference. If a firm has changed its name, retain the date the new name took effect and the public record connecting the two. A customer looking up an old engagement may need the previous name to make sense of the result. A recently acquired subsidiary may have a history that belongs to a different entity altogether.
+
+Here is a quick test for your website. Hand a colleague a blank copy of the proposal and ask them to find the contracting business using only public information. See which name they enter first, what result appears and which part of the page tells them they’ve found the right firm. If they have to call the reception desk to distinguish two group companies, the public explanation needs work.
+
+## Licences and insurance
+
+Use a separate entry for each authority you rely on. Where a register identifies an individual and the organisation they represent, keep the relationship with its check date. Where the register describes the firm’s permissions, use the terms the regulator gives for that firm. A named employee may need different evidence. Record exactly which part of the service each entry supports.
+
+Make a second entry for professional liability insurance. Identify the insurer, the insured entity, the activities the source describes and the period under review. If an individual relies on an arrangement held by a firm, ask the appropriate issuer what evidence establishes the connection. Leave that part open if the only information available is that the person works there.
+
+## Credentials and distinctions
+
+A designation is easy to copy into a staff biography and easy to leave there after a change. Ask who awarded it, who holds it, whether there is a public directory and what the issuer says about current standing. Preserve the wording of the award. A course on marine risks and an authorisation to arrange marine insurance answer very different questions for someone about to ship cargo.
+
+Make the same distinction when an award goes to a team. Keep the category, year and awarding organisation with the description of the work. A client who values the award can look at what was recognised. The person checking current permissions can go straight to the authority responsible for them.
+
+## Expertise and experience
+
+A firm can demonstrate experience without exposing a customer’s business. With permission, explain a problem, what the team was asked to do, when it did the work and which part it performed itself. A short account of how a broker reconciled two sets of renewal dates can be more useful to a prospective client than a list of unnamed accounts.
+
+A new hire brings experience from earlier roles. Attribute those examples to the person and the period in which the work happened. A broker who helped a previous employer open a new market may be well placed to explain the process. Their new firm would still need to establish its own authority, insurance and role before describing the service as available.
+
+# Read the certificate alongside the question
+
+Start a review by completing one sentence. “We want to know whether the evidence for this firm describes this work, in this place, during this period.” If someone fills in “all services worldwide”, ask them to name the next actual engagement. One concrete assignment makes it much easier to see what the document answers and which questions need a response from the issuer.
+
+A certificate is a useful starting point for identifying the evidence and the period it describes. The underlying wording and any applicable changes matter when a question goes beyond the certificate. If a buyer wants a conclusion about a particular claim, exclusion or contract obligation, involve the appropriate insurer or qualified adviser. This guide is about documenting the check. It cannot determine cover for an individual engagement.
+
+## A condition in a supplier contract
+
+Suppose a US buyer asks for advance notice if a supplier’s insurance is cancelled. The purchasing form has a field for the number of days. The person completing it finds the buyer’s name under “certificate holder” and an annual expiry date nearby. Neither entry gives that person a defensible number to type into the form.
+
+Washington State provides a useful example of why the wording matters. For the property or casualty certificates within its scope, the state’s certificate rule addresses the rights conferred by the policy and the conditions for a certificate holder to receive notice. A certificate cannot create additional rights. The person reviewing this request would look for the applicable terms in the policy or endorsement and ask the issuer to address the buyer’s question.
+
+@washington
+
+In another jurisdiction, start with the rules and documents that apply there. Keep the contract requirement in a separate field from the insurer’s answer. If the buyer asks for thirty days and the issuer has yet to confirm anything, the truthful entry for the insurance check is that notice terms remain unconfirmed. Copying thirty days from the contract into the insurance record would lose the distinction.
+
+## A new product on the website
+
+A team begins offering advice about a product it has never handled before. Someone updates the service page and points to the existing professional indemnity certificate. A colleague asks whether anyone has compared the new activity with the wording for the current period. That question belongs with the person responsible for reviewing the firm’s insurance.
+
+The Central Bank of Ireland’s guidance for retail intermediaries discusses exclusions involving particular products or activities. It gives a practical reason to keep a record of what the firm actually does. A reviewer could compare the service description in the proposal, the wording in the evidence and the issuer’s answer to a question about the new activity. Keep any condition or unresolved point attached to that activity.
+
+@ireland
+
+## A date that precedes the current term
+
+A UK firm’s schedule shows a current policy start date and a separate retroactive date. The latter might be years earlier. Someone entering a single “insured since” date into a supplier profile has to stop and ask what the field means. The Financial Conduct Authority explains the distinction in its professional indemnity reporting guidance. Preserve both labels when they appear. Ask the insurer what they mean for the work in question.
+
+@fcaDates
+
+In the private record, quote the heading next to each date and identify the version of the schedule you used. If the system has room for only one date, ask the recipient which fact they need. An answer to a question about the current term could be misleading if a buyer later reads it as a statement about work performed several years ago.
+
+# Find the right register for each market
+
+Work out which business performs each part of the service before starting a search. A headquarters address is a poor guide to the location of the work. A client may use a brand in one country, sign with a subsidiary in a second and work with a local intermediary in a third. Ask the firm to explain its role in the market concerned and to identify the relevant authority.
+
+Use the register’s own description of a result. A firm, a representative and a trading name can produce different entries. Keep the public reference, the date you looked and what the authority actually displays. If there is no clear match, ask the authority where to look next. A search that came up empty is a record of what you tried.
+
+@markets
+
+## Working across two offices
+
+Consider a fictional manufacturing group reviewing its suppliers in Australia and Singapore. The group deals with one account director. Its Australian proposal names a representative and gives the details of a licence holder. The Singapore proposal uses a similar brand but names a locally registered company. The group wants one answer for its procurement system.
+
+The buyer can keep one supplier contact and still make two checks. Start with the Australian record that matches the role described in the proposal. Look for the Singapore company under its own legal name and check the category of activity listed. Record the two outcomes independently. If a public record leaves the relationship between the offices unclear, ask the brokerage for an explanation before describing the relationship to the board.
+
+Now consider a change in the Australian appointment. The reviewer has a way to identify which statement to revisit. The Singapore result retains its own date and source. Any wider claim built on both entries needs a fresh look. That includes a line on a group website saying one team is authorised to arrange insurance for clients in both places.
+
+For work outside these examples, begin with the insurance or financial services regulator for the market in question. Ask where the public can check the activity, how to identify a representative and who can clarify a cross-border arrangement. These links are starting points for your own checks. EyeSpyR has no automatic connection to these registers.
+
+# When a contractor asks for proof of insurance
+
+“Can you send your insurance certificate before we sign?” A question like that can take a brokerage ten minutes to answer or a week to untangle. Much depends on the first question the broker asks back.
+
+## Whose insurance does the buyer mean?
+
+In this fictional example, a mechanical contractor is hiring a broker to arrange insurance for its business. At the same time, the contractor is getting ready to start a hospital project. The contractor’s purchasing manager emails the broker asking for proof of insurance. The subject line names the project. The attached supplier form names the brokerage.
+
+Two requests could be hiding in that email. The contractor might be checking the professional liability insurance of the brokerage it plans to hire. Or it might need evidence of the contractor’s own insurance to give to the hospital. Those requests concern different businesses, different work and different recipients. Start by separating them.
+
+“Are you checking our firm’s professional liability insurance as part of hiring us, or do you need evidence of your company’s insurance for the project owner? If it’s both, we can handle them separately. Who needs to receive each answer?”
+
+The purchasing manager confirms that the supplier form concerns the brokerage’s own errors and omissions insurance. A project manager will deal with the hospital’s request. The broker can now answer purchasing without bringing the contractor’s project insurance into the conversation.
+
+## Find out what will satisfy the request
+
+Ask the buyer to identify the question on the form and the kind of evidence the person approving it will accept. A reference to the relevant item may be enough to start. There’s little reason to circulate a whole contract, tender package or client file to understand one field.
+
+In this case, the form asks whether the company providing advice has supplied evidence of professional liability insurance. Purchasing will accept a dated confirmation from the issuer for its initial review. Before signing, its supplier team wants the certificate delivered through its usual private channel. The broker records both steps so the first reply won’t accidentally close the second request.
+
+“Thanks for clarifying. Our engagement letter names [legal entity] for [service] in [market]. Is that the entity you want the issuer to address? Please confirm whether the supplier team needs a particular period or form of evidence and who should receive it.”
+
+If purchasing asks whether the policy meets every term of its contract, ask which terms are in question. Take a specific question about the insurance to the insurer or authorised issuer. A buyer can take the separate question of what its agreement requires to the person responsible for that agreement.
+
+## Give the next person a useful handover
+
+A colleague taking over this enquiry needs to know what the buyer will accept, which answer is outstanding and who owns the next step. A short private note can do the job.
+
+“Purchasing is checking the brokerage’s own professional liability evidence for the advisory engagement. The buyer confirmed the entity named in the engagement letter. Our operations lead has asked the issuer to confirm the service described. Supplier onboarding still needs its own copy of the certificate through the agreed channel. The hospital’s request is with the project team.”
+
+# What belongs in a public E&O summary?
+
+Suppose the mechanical contractor in our example invites the brokerage to tender again the following year. A different employee is running procurement. What could the new buyer learn from a public page without asking the broker to send a file?
+
+EyeSpyR’s planned vault would let authorised business users and assigned reviewers work with the private evidence. A separate public summary would carry only the details approved for release. The distinction matters even when the person asking is a long-standing client. A public page could also reach competitors, future customers and people with no connection to the original enquiry.
+
+## Write the public sentence first
+
+Start with the narrowest statement a reader could use. Then identify what a reviewer would have to see to support each part of it. Here is a fictional example with placeholders for the business and issuer.
+
+“On 8 September 2026, [issuer] confirmed that the professional indemnity certificate for [legal entity] describes commercial insurance broking in [market] for the period 1 July 2026 to 30 June 2027. The review covered the named firm’s broking activity. Separate consulting work remains outside this check.”
+
+That sentence assumes the issuer actually confirmed those details. If the brokerage has only supplied the document, a reviewer could record “Supplied” and list the confirmation still needed in the private file. If the issuer confirmed the name and period but left the activity open, restrict any approved statement to the two facts it addressed. Give the question about consulting its own status.
+
+A procurement manager reading the first version knows exactly what to ask if the proposed engagement also includes consulting. She can raise that point before her team makes a decision. The brokerage can answer it once the appropriate source has addressed the extra work.
+
+## Separate three audiences
+
+The public reader needs the approved business name, the issuer, the activity, the relevant market, the dates and the status of the specific check. Where a public source supports the statement, include a link a reader can follow without signing into a private account.
+
+The assigned reviewer may need to compare wording in a certificate with a response from the issuer. Keep the supporting records and the reviewer’s working notes in the authorised private process. A policy number, signature, direct contact address or premium can stay there even when the business approves a summary for publication.
+
+The buyer’s authorised procurement contact may need a document under the terms of the engagement. Confirm the intended recipient and delivery method through the brokerage’s established process. Keep that exchange separate from a public profile. EyeSpyR’s current enquiry form and email draft are for public business details only. Keep private files and client information out of both.
+
+Before approving any wording, read it without the heading or logo. Would someone quoting that sentence still know which firm and activity it describes? If the meaning depends on a footnote several paragraphs away, move the limitation into the sentence itself.
+
+# How to correct a check attached to the wrong firm
+
+A buyer forwards a screenshot. “Your summary says the whole group was checked. The certificate names one company. Which business did you review?”
+
+In this fictional correction exercise, two related brokerages use the same public brand. One arranges insurance for contractors. The other provides consulting services in a second market. A writer shortened the first firm’s legal name to the group brand in a tender response. A colleague then reused the line in a public description. The supporting evidence still names only the first firm.
+
+## Trace the wording to its source
+
+The person handling the correction needs the disputed sentence, the page where it appeared and the date the reader saw it. Ask the reader to quote the public wording or give the public page address. A screenshot of an entire procurement screen could expose other suppliers’ details. A short quotation is easier to compare and usually gives the team a better starting point. If the buyer saw the sentence in a downloaded proposal, ask for its version date and page number. That can save a fruitless search through an updated website.
+
+Find the approved wording and the source behind it. Compare the name on the engagement letter with the name the issuer confirmed. Check whether a trading name was substituted during editing or whether the document itself leaves the identity uncertain. Those findings call for different action.
+
+If the publisher broadened a clear source statement, correct the public wording and check the other places the publisher used it. If the issuer’s record conflicts with the engagement letter, pause reliance on the disputed claim and ask the issuer to resolve the discrepancy. Keep a record of the firm’s explanation alongside the source evidence. A report from a reader is a reason to investigate. It establishes little on its own about either company’s insurance.
+
+## Tell the buyer what changed
+
+For the editing error in this example, the brokerage can send a direct correction.
+
+“Our earlier reply used the group’s trading name. The evidence we reviewed applies to [legal entity] for insurance broking in [market]. We’ve corrected the description. We have a separate enquiry open about the consulting firm. You can read the corrected wording at [public page address].”
+
+If the identity question is still open, the buyer needs a different answer.
+
+“We’re checking the difference between the name in the proposal and the name on the certificate with the issuer. Please hold the insurance item open. [Responsible team] will update you by [agreed date], even if the issuer’s reply is still pending.”
+
+## Check the places the sentence travelled
+
+Look at the proposal template, supplier response library, team biographies and any public service pages that use the same line. Correct copies under the firm’s control. Where a buyer already has a dated copy, give the buyer enough detail to identify the earlier version and the sentence affected.
+
+Keep a private account of the original wording, the evidence considered, who approved the change and which recipients received a correction. Close the editing issue once the wording has been fixed. Leave the consulting firm’s separate evidence question open until the appropriate source answers it. That way a correction to one sentence can’t quietly become an approval for a second business.
+
+# Which date answers the client’s question?
+
+A client writes, “Can you send current proof for the tender?” Before opening the renewal folder, ask when the client needs the evidence to apply. They might be checking the brokerage on the day they shortlist firms. They might also need proof for the day the successful bidder starts work. One request can span two insurance periods.
+
+Consider a fictional brokerage preparing a tender on September 8, 2027. The client expects the assignment to start on October 4. The current errors and omissions certificate lists an expiry of October 1. A renewal certificate arrived on September 6 with an effective date of October 1. The team checked the renewal details with the issuer on September 7.
+
+Which date belongs in the reply? For the shortlisting decision, the team needs to look at the earlier period and check whether anything has changed since its last review. For the October assignment, it needs the new evidence. The September 7 check tells the client when the team contacted the issuer. It can’t tell the client that the new period had already begun.
+
+Give each date a job in the file. Record when the issuer prepared the document so that colleagues can distinguish versions. Record when the office received it so the person handling the tender can trace the response. Copy the effective and expiry dates from the evidence, including any times and time zones shown. Record the last check alongside the question the issuer answered. Finally, choose a day for the next review and name the person responsible.
+
+A small change in wording can prevent a costly misunderstanding. Compare “Renewed September 7” with “On September 7 the issuer confirmed that the certificate names the London practice for the term beginning October 1.” The second sentence tells the next reader exactly what the reviewer learned. If the client also asked whether the policy addresses a new advisory service, leave that question open until the appropriate source answers it.
+
+Pay particular attention to a changeover that looks tidy on a calendar. Two documents can both say October 1 while describing the handover in different ways. If one gives a precise time and the other gives only a date, ask the issuer how the two periods meet. Preserve the original wording and the answer together. Two adjacent rows in a spreadsheet are a poor basis for promising uninterrupted cover.
+
+The brokerage can now answer the tender question in two short paragraphs. The first describes the evidence available for September and when the team checked it. The second gives the future effective date, explains what the issuer has confirmed and identifies any point still awaiting a reply. If the buyer changes the start date to September 27, the team knows immediately which part to revisit.
+
+# Put the review on someone’s calendar
+
+Work backwards from the earliest decision the office has to make. In the tender example, waiting until the October expiry would leave the September submission unanswered. The renewals lead wants time to request the new certificate, resolve wording questions and arrange a second review if the client asks for one. She chooses a first review 30 days before October 1.
+
+Try the date below or open the free checklist and choose Insurance agents, brokers & agencies. Under Licences & Insurance, find Relevant business insurance and open Add a date to my calendar. Select Expiry, enter the actual expiry date and pick a lead time. For the fictional October 1, 2027 expiry, the 30-day option produces a review on September 1. If that date has passed, use an upcoming date from your own records.
+
+Download the calendar event and open the file in the calendar you use for work. The file creates a one-day entry on the review day. Check that the event appears on the intended calendar, then set an alert there. EyeSpyR leaves the date with you. It doesn’t store it, contact the issuer or follow up if nobody opens the event.
+
+Give the task a name a colleague can act on. “London office — ask issuer for October professional indemnity certificate” is more helpful than “Renewal.” Keep the policy number and correspondence in the restricted file. If the calendar shows an alert on a shared screen, the reminder should still make sense without exposing anything confidential.
+
+On September 1 the renewals lead asks for the certificate. Before closing the task, she schedules a follow-up for September 6 and agrees who will take over if she is away. When the document arrives, she records receipt and assigns the issuer check to a colleague. The colleague can see exactly what remains to be done even though the first calendar event has passed.
+
+The expiry reminder covers one point in the process. If the tender portal closes at a specific hour, add a separate timed event with the time zone the buyer gave you. Check how it appears in the calendar of the person submitting the bid. A one-day reminder alone could leave that person planning to work after the portal has closed.
+
+@reminder
+
+The team also has a professional designation due for requalification in November. Its granting body has given the holder a separate deadline for submitting evidence of learning. The holder puts the submission deadline on the calendar first and adds a second task to check the outcome. A receipt for the application answers the first question. The team waits for the granting body’s decision before updating the period attached to the designation.
+
+When a date moves, find the existing event before importing another one. An old alert can send someone chasing an obsolete certificate. Check any shared task list as well, especially if an assistant copied the date into a team diary. At the next staff meeting, ask the backup person to find the pending item and explain what they would do next. That short exercise can uncover an event that lives only in a colleague’s personal calendar.
+
+# When a change arrives before expiry
+
+In a second fictional example, a professional indemnity certificate still has five months to run. A message reaches the London office on Monday, September 13, 2027. It mentions a termination and asks for replacement evidence. The Singapore office is preparing a response to a client who needs confirmation the following morning.
+
+The first question is what ended. The sender could be referring to an appointment with a firm, an individual’s authority to act, a particular service agreement or the insurance itself. Ask for the exact record and the date the change takes effect. Keep the affected statement open for review. Leave unrelated credentials on their own review schedules.
+
+The London coordinator receives the message at half past five in the afternoon, London time. In Singapore it is already half past midnight on Tuesday, September 14. A handover that says “received today, please check tomorrow” can put the two teams a day apart. The coordinator writes both local dates and times in the case notes and preserves the original message in the firm’s restricted system.
+
+She sends a short handover through the team’s usual channel. “Singapore team, please take the September 14 morning review. The sender reports a termination that may affect the evidence for our October assignment. We’ve asked the issuer to identify the entity, the record affected and the effective time. Hold the statement about October until we have that reply. Please acknowledge by nine in the morning Singapore time and name the person handling the client response.”
+
+The receiving colleague checks the case notes, accepts the task and gives the client a time for the next update. If confirmation is still outstanding when that time comes, he can say what the office is checking and when it will report back. No one needs to guess the outcome to meet a communication deadline.
+
+If the issuer confirms a cancellation, record when it takes effect and which statements depend on that evidence. Ask the insurer about replacement arrangements promptly. If the sender was instead referring to the end of an agency appointment, direct that question to the relevant firm or authority. Correct the case notes so the next person opening the file can see how the initial report was resolved.
+
+A replacement certificate deserves its own check. Compare the entity, services, territory and period with the earlier evidence and the work the client asked about. Keep the earlier version with its original dates and mark which version the team now uses for each period. If the replacement changes the scope, revisit any proposal that repeated the earlier wording.
+
+EyeSpyR’s planned monitoring would flag a reported cancellation or termination for review. A team would still need a reliable source for the change and an answer about its scope. Until that service is available, agree who watches the incoming notices, who can correct a statement already shared and who follows up with the client. End the handover with a dated note of the answer given, the person who gave it and the next question, if any.
+
+# When has a reviewer checked enough?
+
+A brokerage ticks “Ready” beside professional liability insurance. An administrator has the certificate and can find the latest correspondence with the insurer. A buyer could reasonably ask whether anybody outside the firm has looked at the record. The two answers can be “yes, the office is ready” and “the review has yet to begin.”
+
+EyeSpyR separates preparation from a review of the evidence. The checklist asks what you have available. Select “Need to obtain or renew” if the item needs work. Choose “Not applicable — please review” if it appears to fall outside your service. A reviewer would still need to understand the service and decide what evidence the question calls for.
+
+## Follow a single statement through review
+
+Take a fictional statement from an agency website. “Our team arranges commercial insurance in two markets.” The team has a public reference for its home office, a letter from a local partner and a certificate from its professional liability insurer. The proposed review starts with a public description of the agency and what it claims. An invitation would let the business confirm its role and the scope of the proposed check.
+
+At the private evidence stage, the reviewer would identify which record supports which part of the sentence. The directory may describe the firm’s authority in the first market. The letter may establish that two firms work together. The question of which firm arranges the insurance in the second market could still be open. The insurer’s certificate answers a further question about professional liability.
+
+The comparison stage would put those facts alongside the actual wording on the company’s website. If the second firm does the work locally, ask whether the first firm makes the introduction, provides advice, or carries out another part of the engagement. An answer that explains who does each job can be more persuasive to a buyer than the original claim about the team.
+
+At the decision stage the reviewer would identify what can be supported, what still needs an answer and which wording can be made public. A statement could be ready for one market while the second remains unresolved. If a business challenges the finding, preserve the response and the evidence on both sides. A material dispute about the second market should remain visible to the person deciding whether to rely on that part of the record.
+
+## Read the status next to the claim
+
+“Supplied” means someone provided an item. “In review” indicates work is underway. “Reviewed” records the fact that a reviewer examined the material. Look for the separate source check to see who confirmed which detail, on what date and for what purpose. An insurer confirming the name on a certificate may leave the question about a particular activity unanswered.
+
+“More information needed” can be a precise request for the missing connection between two business names. “Unable to verify” records the result of an attempt when the relevant source could not establish the fact. “Unresolved” gives the team a way to preserve a conflict between records. None of these tells a buyer that someone has established misconduct. A dated item marked “Expired” describes a past period. Check whether the business has replacement evidence under review.
+
+The proposed InsuranceBrokers.io pilot would let a broker introduce a contractor and help define the insurance question. EyeSpyR would retain responsibility for its evidence decisions. A broker’s introduction would carry no decision about the contractor’s qualifications or quality of work. Payment, a completed form and a polished website cannot buy a favourable review or guarantee workmanship.
+
+# What should AI search be able to read?
+
+Imagine a business owner asking an AI assistant for a broker who understands contractors working at height. A second question follows. “Who checked that firm’s professional insurance, and when?” A service page with an account of working with contractors can help the reader explore the first question. The second calls for a named source, the part of the evidence it confirmed and a check date.
+
+Start with the smallest passage that a client could quote accurately. For example, “The issuer confirmed the firm’s name on the professional indemnity certificate on 3 March. The review covered the identity of the insured. We’re still checking whether the advisory activity described in the proposal is included.” This fictional example preserves the open question even when somebody copies just that paragraph.
+
+## Keep the source and the limit together
+
+A common publishing problem arises when the heading makes a broad promise and a footnote several screens away narrows it. A client skimming the heading could miss the qualification. An answer engine might retrieve a passage that omits it. Try putting the company name, service, market and date in one sentence, then ask a colleague to describe what that sentence establishes.
+
+If a public register links directly to a stable record, include that link where permitted. If a search session produces a temporary address, link to the official search page instead. Give the exact public name, the type of search and the field the reader should inspect. Test that instruction in a fresh session. A link that works only for the reviewer who signed in is a poor public reference.
+
+EyeSpyR’s planned public summaries would use consistent fields for the source, scope, dates and review status. The visible text and any machine-readable description should agree. A public page includes data a visitor can retrieve even when it is absent from the visible design. Keep private certificate references, document links, original filenames and contact details out of the page source and its structured data.
+
+## Make a correction useful to the next reader
+
+Suppose the firm changes its trading name and a search result still describes it using the old one. Where appropriate, give the effective date of the change and a public source linking the two names. Make clear whether the legal entity also changed. A buyer trying to understand a contract signed before the change can then follow the history without guessing.
+
+Keep the current service page, the public explanation and the machine-readable summary consistent. A historical project description can retain the name used at the time, with a short dated note to explain the change. A current search snippet can take time to reflect an edit. If a buyer is relying on an outdated version, point them directly to the corrected record and the issuing source.
+
+Google’s published guidance on generative search and structured data makes two useful points for brokers. Its AI search features require no special schema. Structured data should describe the material readers can see. Answer engine optimisation and generative engine optimisation both benefit from asking what a reader can establish from a passage and what remains uncertain. No service can promise a ranking, an AI recommendation or a citation.
+
+@search

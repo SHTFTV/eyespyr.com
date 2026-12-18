@@ -1,0 +1,51 @@
+.broker-guide { overflow-wrap: anywhere; }
+.broker-guide :is(section, nav, #reminder)[id] { scroll-margin-top: 6.25rem; }
+.broker-guide .vault-stage h1 { font-size: clamp(2.3rem, 4vw, 3.85rem); }
+.broker-wrap { width: 100%; max-width: var(--page-width); margin-inline: auto; padding-inline: var(--gutter); }
+.broker-shortcuts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--border); }
+.broker-shortcuts a { display: flex; align-items: center; gap: .75rem; padding-block: 1.5rem; font-weight: 600; }
+.broker-shortcuts svg { flex: none; color: var(--acid); }
+.broker-guide a:focus-visible { outline: 2px solid var(--acid); outline-offset: 4px; }
+.broker-shortcuts a:hover, .broker-columns nav ol a:hover { color: var(--acid); }
+.broker-columns { display: grid; grid-template-columns: minmax(15rem, .39fr) minmax(0, 1fr); gap: clamp(2.2rem, 6vw, 6rem); align-items: start; padding-block: clamp(2rem, 5vw, 4.5rem); }
+.broker-columns nav { position: sticky; top: 6rem; font-size: .96rem; line-height: 1.45; }
+.broker-columns nav ol { margin-block: 1rem 1.35rem; border-bottom: 1px solid var(--border); }
+.broker-columns nav li { border-top: 1px solid var(--border); }
+.broker-columns nav li a { display: flex; align-items: baseline; gap: .8rem; padding-block: .63rem; }
+.broker-columns nav li span { color: var(--acid); font: 500 .74rem var(--font-mono); }
+.broker-columns nav > a, .broker-body a:not(.eye-actions a) { color: #88d78d; text-decoration: underline; text-underline-offset: .23em; }
+.broker-body { max-width: 46rem; min-width: 0; font-size: clamp(1.05rem, 1.35vw, 1.18rem); line-height: 1.72; color: #d2dad4; }
+.broker-body > section + section { border-top: 1px solid var(--border); margin-top: 2.75rem; padding-top: 2.75rem; }
+.broker-body :is(h2,h3) { color: var(--foreground); line-height: 1.14; letter-spacing: -.035em; text-wrap: balance; }
+.broker-body h2 { font-size: clamp(1.95rem, 3.3vw, 2.85rem); font-weight: 700; margin-block: .75rem 1.35rem; }
+.broker-body h3 { font-size: clamp(1.35rem, 2vw, 1.66rem); font-weight: 650; margin-block: 1.9rem .8rem; }
+.broker-body p { margin-block: 1rem; }
+.broker-body blockquote { border-left: 3px solid var(--acid); padding: 1.2rem 1.45rem; background: #15261b; color: var(--foreground); margin-block: 1.6rem; }
+.broker-sources { display: grid; gap: .45rem; margin: .75rem 0 1.55rem; font-size: .92rem; }
+.broker-top { display: inline-block; font-size: .88rem; margin-top: .55rem; }
+.broker-reminder { margin: 2rem 0; padding: clamp(1rem, 3vw, 2rem); background: var(--surface); border: 1px solid #46604a; border-radius: .65rem; }
+.broker-reminder h3 { margin-top: 0; }
+.broker-reminder p, .broker-directory li p { font-size: 1rem; line-height: 1.55; margin-block: .5rem; }
+.broker-reminder summary { font-size: 1.05rem; }
+.broker-reminder :is(select,input,label) { min-width: 0; max-width: 100%; }
+.broker-directory { margin-block: 1.75rem; }
+.broker-directory ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .85rem; }
+.broker-directory li { padding: 1rem 1.15rem; border-radius: .55rem; background: var(--surface); border: 1px solid var(--border); }
+.broker-directory a { font-size: 1.04rem; font-weight: 650; }
+.broker-directory > p { font-size: .89rem; color: var(--muted-foreground); }
+@media(max-height: 53rem) { .broker-columns nav { position: static; } }
+@media(max-width: 60rem) {
+  .broker-columns { grid-template-columns: minmax(0,1fr); }
+  .broker-columns nav { position: static; }
+  .broker-columns nav ol { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 1.25rem; }
+  .broker-body { max-width: none; }
+  .broker-shortcuts a { font-size: .91rem; padding-right: .7rem; }
+}
+@media(max-width: 42rem) {
+  .broker-shortcuts, .broker-directory ul, .broker-columns nav ol { grid-template-columns: minmax(0,1fr); }
+  .broker-shortcuts { padding-block: .55rem; }
+  .broker-shortcuts a { padding-block: .7rem; font-size: 1rem; }
+  .broker-guide .vault-stage h1 { font-size: clamp(2rem, 8vw, 3.35rem); }
+  .broker-guide .vault-stage .eye-kicker { letter-spacing: .04em; }
+  .broker-reminder .grid { grid-template-columns: minmax(0,1fr); }
+}

@@ -1,6 +1,6 @@
 import { useId } from "react";
 
-const film = "/media/eyespyr-vault.mp4?v=30bdc457";
+export const vaultFilmUrl = "/media/eyespyr-vault.mp4?v=30bdc457";
 export const vaultPoster = "/media/eyespyr-vault.webp?v=30bdc457";
 const captions = "/media/eyespyr-vault.vtt?v=30bdc457";
 
@@ -19,9 +19,9 @@ export function VaultFilm() {
         aria-label="How EyeSpyR’s planned accreditation vault works"
         aria-describedby={caption}
       >
-        <source src={film} type="video/mp4" />
+        <source src={vaultFilmUrl} type="video/mp4" />
         <track kind="captions" srcLang="en" label="English" src={captions} />
-        <a href={film}>Open the 10-second EyeSpyR video</a>
+        <a href={vaultFilmUrl}>Open the 10-second EyeSpyR video</a>
       </video>
       <figcaption id={caption}>
         <strong>Inside the vault</strong>

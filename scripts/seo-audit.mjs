@@ -19,6 +19,7 @@ const ROUTES = [
   "/how-it-works",
   "/transparency",
   "/network",
+  "/insurance-brokers",
   "/pricing",
   "/eyespyr",
   "/scan",

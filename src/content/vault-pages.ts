@@ -51,6 +51,15 @@ export const vaultPages = {
       ["Plan the broker handoff", "InsuranceBrokers.io is the proposed first power partner. A future pilot could help contractors organise coverage questions for the exact work in a bid. The broker’s role would stay scoped to the evidence it can support. EyeSpyR would keep its own source decisions. Prepare the checklist today while broker services and private uploads remain in preparation."],
     ],
   },
+  insurance: {
+    path: "/insurance-brokers",
+    title: "Insurance broker verification and E&O insurance",
+    intro: "Check broker licences across eight markets. Learn what E&O and professional indemnity evidence can show, keep original documents private and plan a renewal review.",
+    post: "broker-pilot-evidence-handoff",
+    sections: [
+      ["What was checked?", "A licensing authority can describe a firm’s permissions. Ask the insurer to confirm the entity, activity and dates in a professional liability record."],
+    ],
+  },
   professional: {
     path: "/professional-services",
     title: "How EyeSpyR would work for professional services",

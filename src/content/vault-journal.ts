@@ -84,7 +84,7 @@ export const vaultJournalPosts = [
     ]),
   post("broker-pilot-evidence-handoff", "What a broker can contribute to a contractor’s evidence record",
     "See how the proposed InsuranceBrokers.io pilot could turn recurring coverage questions into scoped evidence.",
-    "/evidence-vault", "/markett/protection-layer-v2.jpg", [
+    "/insurance-brokers", "/markett/protection-layer-v2.jpg", [
       ["Start with a coverage question", "A contractor wants to know what evidence is relevant for a new quote. A broker may be able to identify the insured entity, record, covered activity and dates to confirm with the appropriate source. Capture the scope of the question and the response. A client relationship or introduction provides context for the handoff while the evidence item retains its own origin and status."],
       ["Leave other checks with the right issuer", "The business can use the same preparation process to assemble municipal licence references, trade credentials and work history. Each of those needs a suitable source. If a qualified trade partner performs the work, record that entity and its scope on a separate line. EyeSpyR’s reviewer would decide what the evidence supports, what remains open and what can be released in a public summary."],
       ["Know what the pilot would test", "InsuranceBrokers.io is the proposed first power partner. A useful pilot would test whether businesses can assemble records efficiently and whether buyers can understand coverage scope without receiving a bundle of originals. Formal partner services and uploads remain in preparation. Starting a checklist now lets a contractor identify its biggest evidence gaps before joining a future pilot."],

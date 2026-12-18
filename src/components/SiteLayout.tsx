@@ -6,7 +6,7 @@ import { SiteFooter } from "./SiteFooter";
 export function SiteLayout({ children }: { children: ReactNode }) {
   const path = useLocation({ select: (location) => location.pathname });
   const showBeta = path === "/";
-  const hasFilm = showBeta || path === "/evidence-vault" || path === "/verify-business";
+  const hasFilm = showBeta || path === "/evidence-vault" || path === "/verify-business" || path === "/insurance-brokers";
   return (
     <div className="flex min-h-screen flex-col">
       <SiteNav />

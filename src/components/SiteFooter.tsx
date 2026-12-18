@@ -29,6 +29,7 @@ export function SiteFooter() {
             { to: "/verify-business", label: "For Businesses" },
             { to: "/upload-receipt", label: "Evidence & Corrections" },
             { to: "/network", label: "Industries" },
+            { to: "/insurance-brokers", label: "Insurance brokers & E&O" },
             { to: "/pricing", label: "Access" },
           ]}
         />
