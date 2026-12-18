@@ -77,6 +77,8 @@
 }
 @media (max-width: 55rem) {
   .vault-stage, .eye-aeo.vault-overview, .eye-page-hero:has(.vault-film) { grid-template-columns: minmax(0, 1fr); }
+  .eye-aeo.vault-overview .vault-film { grid-row: 1; }
+  .eye-aeo.vault-overview { gap: 1.75rem; padding-top: 1.5rem; }
   .vault-stage { gap: 1.5rem; padding-block: 2rem; }
   .vault-stage h1 { font-size: clamp(2rem, 7.9vw, 3.35rem); }
   .vault-stage .eye-kicker { font-size: .7rem; letter-spacing: .07em; }
