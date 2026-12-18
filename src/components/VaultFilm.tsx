@@ -1,5 +1,9 @@
 import { useId } from "react";
 
+const film = "/media/eyespyr-vault.mp4?v=30bdc457";
+export const vaultPoster = "/media/eyespyr-vault.webp?v=30bdc457";
+const captions = "/media/eyespyr-vault.vtt?v=30bdc457";
+
 /** Customer-supplied concept film. No customer files or real status records are shown. */
 export function VaultFilm() {
   const caption = useId();
@@ -11,21 +15,21 @@ export function VaultFilm() {
         controls
         playsInline
         preload="none"
-        poster="/media/eyespyr-vault.webp"
+        poster={vaultPoster}
         aria-label="How EyeSpyR’s planned accreditation vault works"
         aria-describedby={caption}
       >
-        <source src="/media/eyespyr-vault.mp4" type="video/mp4" />
-        <track kind="captions" srcLang="en" label="English" src="/media/eyespyr-vault.vtt" />
-        <a href="/media/eyespyr-vault.mp4">Open the 10-second EyeSpyR video</a>
+        <source src={film} type="video/mp4" />
+        <track kind="captions" srcLang="en" label="English" src={captions} />
+        <a href={film}>Open the 10-second EyeSpyR video</a>
       </video>
       <figcaption id={caption}>
         <strong>Inside the vault</strong>
         <span>10 sec · AI-generated preview</span>
         <span className="sr-only">
-          Two people watch a laptop as private documents enter a vault. Only the approved
-          summaries appear in search results and AI answers. This illustration shows a
-          planned service. The soundtrack has music and effects, with no speech.
+          Two people watch a vault lock on a laptop screen. In this preview of the planned
+          service, search results and AI answers show a summary of the business’s identity,
+          insurance and trade qualifications. The documents stay inside the vault.
         </span>
       </figcaption>
     </figure>

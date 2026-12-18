@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { VaultIntro } from "@/components/VaultIntro";
+import { vaultPoster } from "@/components/VaultFilm";
 import { CredentialReminder } from "@/components/CredentialReminder";
 import {
   industries,
@@ -17,7 +18,7 @@ import {
   type EvidenceLayer,
 } from "@/lib/evidence-model";
 const SITE_URL = "https://www.eyespyr.com";
-const OG_IMAGE = `${SITE_URL}/media/eyespyr-vault.webp`;
+const OG_IMAGE = `${SITE_URL}${vaultPoster}`;
 const TITLE = "Accreditation Verification Vault & Free Checklist — EyeSpyR";
 const DESC =
   "Preview the EyeSpyR accreditation verification vault for LLMs and search engines. Build a free credential checklist and add renewal dates to your calendar.";
