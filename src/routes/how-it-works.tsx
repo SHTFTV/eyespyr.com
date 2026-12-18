@@ -1,5 +1,29 @@
-import {EvidenceBands} from '@/components/EvidenceBands';
-import {createFileRoute} from '@tanstack/react-router';
-import {EvidencePage,evidenceHead} from '@/components/EvidencePage';
-export const Route=createFileRoute('/how-it-works')({head:()=>evidenceHead('/how-it-works',"A clear path from name to evidence.","Choose your industry, organise the records and prepare a business review enquiry. Contractors are the starting point; the framework supports many professions."),component:Page});
-function Page(){return <EvidencePage eyebrow={"How it works"} title={"A clear path from name to evidence."} intro={"Choose your industry, organise the records and prepare a business review enquiry. Contractors are the starting point; the framework supports many professions."} cards={[["1. Describe your business", "Choose the industry and describe the services, operating location and professional scope. General contracting is selected first; change it to match the business."], ["2. Prepare your evidence", "Review registration, licences, insurance, certifications and relevant professional distinctions. Mark what is ready, missing or needs renewal."], ["3. Request a review", "Use the existing enquiry flow to share your business details. Secure credential document uploads and automated registry verification are not open yet."], ["4. Build a source-of-truth profile", "The planned profile connects checked facts and original expertise to their sources. Public status must identify its scope and date; it should never be generated from a placeholder score."]]}><section className="eye-page-next"><h2>After your profile is created</h2><p>Page card → invitation → private credentials → comparison → reviewer decision.</p><a href="/business-review">See your Five Eyes review journey ↗</a></section><EvidenceBands ids={["gather", "layers"]}/></EvidencePage>}
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { EvidenceBands } from "@/components/EvidenceBands";
+import { EvidencePage, evidenceHead } from "@/components/EvidencePage";
+
+const title = "Prove it once. Keep it current.";
+const intro = "EyeSpyR is building an accreditation verification vault for LLMs and search engines. Keep one private record and share the facts a customer can check.";
+
+export const Route = createFileRoute("/how-it-works")({
+  head: () => evidenceHead("/how-it-works", title, intro),
+  component: Page,
+});
+
+function Page() {
+  return (
+    <EvidencePage eyebrow="How EyeSpyR works" title={title} intro={intro} cards={[
+      ["1. Build your checklist today", "Choose your industry, location and services. Mark the records you have and the ones you need to obtain or renew. You can download a calendar event for each deadline."],
+      ["2. Keep one private record", "The planned vault would store each original once for authorised business users and assigned reviewers. Private uploads are not open yet. Leave documents out of your enquiry."],
+      ["3. Share a checked summary", "A reviewer would compare each claim with its source. The approved public summary would show the issuer, work covered, check date and status. Customers and AI assistants would have no access to the underlying files."],
+      ["4. Update what changes", "A policy can end before its printed expiry date. Planned monitoring would flag renewal and requalification dates and reopen a record when an issuer reports a cancellation or termination. A replacement needs its own check."],
+    ]}>
+      <section className="eye-review-band mt-8">
+        <h2>What happens when insurance renews?</h2>
+        <p>Suppose your client needs proof for a second job. If the first check still covers that work and date, you could share it again. If the policy has changed, only the replacement policy needs review. Your unrelated trade certificates stay on file.</p>
+        <Link to="/evidence-vault">See the vault and its privacy rules</Link> · <Link to="/business-review">Explore the Five Eyes review</Link>
+      </section>
+      <EvidenceBands ids={["gather", "layers"]} />
+    </EvidencePage>
+  );
+}

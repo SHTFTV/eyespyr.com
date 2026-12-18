@@ -8,13 +8,14 @@ export function SiteFooter() {
         <div>
           <Link to="/" aria-label="EyeSpyR home"><Wordmark /></Link>
           <p className="mt-3 max-w-sm text-sm text-muted-foreground">
-            Standalone business registration and credential checks, with evidence-led profiles for AEO. Contractors first, with a framework for every profession.
+            EyeSpyR is building an accreditation verification vault for LLMs and search engines. Keep original records private and share only the approved facts.
           </p>
-          <p className="mono-label mt-4">Business identity · Checkable expertise</p>
+          <p className="mono-label mt-4">Prove it once. Keep it current.</p>
         </div>
         <FooterCol
           title="Platform"
           items={[
+            { to: "/evidence-vault", label: "Accreditation Vault" },
             { to: "/how-it-works", label: "How It Works" },
             { to: "/transparency", label: "Evidence Standards" },
             { to: "/eyespyr", label: "Business Evidence" },
@@ -46,7 +47,7 @@ export function SiteFooter() {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-5 sm:px-8">
           <p className="mono-label">© 2026 Industry Army Marketing Inc.</p>
           <p className="mono-label">
-            Tool status · <span className="text-[color:var(--acid)]">Checklists available · review services in preparation</span>
+            Tool status · <span className="text-[color:var(--acid)]">Checklists and calendar downloads available · vault in development</span>
           </p>
         </div>
       </div>

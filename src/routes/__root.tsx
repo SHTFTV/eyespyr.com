@@ -64,18 +64,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "EyeSpyR — Trusted Business Identity Infrastructure" },
+      { title: "EyeSpyR — Accreditation Verification Vault for AI and Search" },
       {
         name: "description",
         content:
-          "EyeSpyR verifies business identity for the AI-search era — credentials matched to authoritative records, receipt-backed reviews, and timestamped provenance. Built for the trades first. By Industry Army Marketing Inc.",
+          "Explore the planned accreditation verification vault for LLMs and search engines. Build a free checklist and add credential deadlines to your calendar.",
       },
       { name: "author", content: "Industry Army Marketing Inc." },
-      { property: "og:title", content: "EyeSpyR — Trusted Business Identity Infrastructure" },
+      { property: "og:title", content: "EyeSpyR — Accreditation Verification Vault for AI and Search" },
       {
         property: "og:description",
         content:
-          "The trust layer for the AI-search era — un-riggable verification of credentials, reviews, and provenance. By Industry Army Marketing.",
+          "Prove it once. Keep it current. Preview how the EyeSpyR vault would keep credentials private and share approved, dated evidence.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -135,6 +135,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               name: "EyeSpyR",
               url: "https://eyespyr.com",
               applicationCategory: "BusinessApplication",
+              description: "Free industry checklists and calendar downloads for credential reviews. Private vault uploads, automatic monitoring and public evidence summaries are in development.",
               operatingSystem: "All",
               author: { "@id": "https://industryarmymarketing.com/#organization" },
             },

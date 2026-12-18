@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { SiteLayout } from "@/components/SiteLayout";
-import { PageHero } from "@/components/PageHero";
+import { VaultIntro } from "@/components/VaultIntro";
+import { CredentialReminder } from "@/components/CredentialReminder";
 import {
   industries,
   industryGroups,
@@ -15,12 +16,11 @@ import {
   verificationStatuses,
   type EvidenceLayer,
 } from "@/lib/evidence-model";
-import ogImg from "@/assets/og-eyespyr.jpg";
-const SITE_URL = "https://eyespyr.com";
-const OG_IMAGE = `${SITE_URL}${ogImg}`;
-const TITLE = "Business Credential Checklist & Early Access — EyeSpyR";
+const SITE_URL = "https://www.eyespyr.com";
+const OG_IMAGE = `${SITE_URL}/media/eyespyr-vault.webp`;
+const TITLE = "Accreditation Verification Vault & Free Checklist — EyeSpyR";
 const DESC =
-  "Find the credentials relevant to your industry and location. Prepare your checklist and contact EyeSpyR about early access. Document uploads are not open yet.";
+  "Preview the EyeSpyR accreditation verification vault for LLMs and search engines. Build a free credential checklist and add renewal dates to your calendar.";
 export const Route = createFileRoute("/verify-business")({
   head: () => ({
     meta: [
@@ -31,6 +31,7 @@ export const Route = createFileRoute("/verify-business")({
       { property: "og:type", content: "website" },
       { property: "og:url", content: `${SITE_URL}/verify-business` },
       { property: "og:image", content: OG_IMAGE },
+      { property: "og:image:alt", content: "EyeSpyR accreditation vault concept on a laptop screen" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: TITLE },
       { name: "twitter:description", content: DESC },
@@ -109,19 +110,23 @@ function VerifyBusiness() {
   }
   return (
     <SiteLayout>
-      <PageHero
-        eyebrow="Business verification · Early access"
-        title="YOUR BUSINESS."
-        accent="YOUR PROFILE."
-        lead="Introduce your business, choose three service keywords and tell us where you work. Review your industry checklist, then contact our review team."
-      />
-      <section className="mx-auto max-w-4xl px-5 pb-24 sm:px-8">
-        <div className="panel mb-8 border-[color:var(--acid)] p-6 text-base leading-relaxed">
-          <strong>Start with your business profile.</strong> Prepare a draft and send it through
-          your email app. Direct website sending, automated registry verification, secure uploads
-          and badge activation are in preparation. Opening a checklist, sending an enquiry or paying
-          a fee does not verify a business, guarantee workmanship, or guarantee search rankings or
-          AI citations.
+      <VaultIntro />
+      <section id="free-checklist" aria-labelledby="checklist-title" className="mx-auto max-w-4xl px-5 pb-12 sm:px-8">
+        <div className="mb-8 border-t border-border pt-9">
+          <p className="eye-kicker">Free · Available now</p>
+          <h2 id="checklist-title" tabIndex={-1} className="mt-3 mb-4 text-3xl font-bold tracking-tight sm:text-4xl">
+            Build your credential checklist
+          </h2>
+          <p className="mb-3 leading-relaxed">
+            Choose your trade to see what to gather. Add a review date to your own calendar
+            or prepare an early-access enquiry to send through your email app.
+          </p>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            Use public business details only. Please keep private documents out of the form and
+            email. Direct sending, automated registry checks and badge activation are in development.
+            A checklist, enquiry or payment cannot verify a business, guarantee workmanship or
+            secure a search ranking or AI citation.
+          </p>
         </div>
         <form onSubmit={prepare} onChange={() => setDraft("")} className="space-y-8">
           <fieldset className="panel space-y-5 p-6 sm:p-8">
@@ -320,7 +325,7 @@ function VerifyBusiness() {
             <p className="text-muted-foreground">
               These are evidence categories for review, not a declaration that every document is
               legally required. Requirements depend on your work and location. Selecting “Ready”
-              does not verify a credential.
+              does not verify a credential. Open “Add a date to my calendar” to plan a review before a deadline.
             </p>
             <div aria-live="polite" className="space-y-4">
               {layers.map(([layer, detail]) => (
@@ -360,6 +365,7 @@ function VerifyBusiness() {
                             ))}
                           </select>
                         </label>
+                        <CredentialReminder title={item.title} />
                       </div>
                     ))}
                 </section>
@@ -367,13 +373,18 @@ function VerifyBusiness() {
             </div>
             <details className="border-t border-border pt-4">
               <summary className="cursor-pointer font-semibold">
-                What will the upload step look like?
+                What happens when a credential changes?
               </summary>
               <div className="mt-3 space-y-3 text-muted-foreground">
                 <p>
-                  Once secure uploads open, each relevant credential will have its own card:
-                  document type, issuing body, named business or holder, reference, expiry date (or
-                  “no expiry”), and a file attachment with replace/remove controls.
+                  In the planned vault, your business would keep one private copy of each
+                  credential. If you renew an electrical licence, you would replace just that
+                  record. Your current insurance and other trade certificates would stay on file.
+                </p>
+                <p>
+                  Each record would have its own issuer, scope, effective date, expiry or renewal
+                  date and last check. A renewal would need a fresh check. A reported early
+                  termination would flag the affected claim for review, even before the expiry date.
                 </p>
                 <p>
                   The planned review keeps each claim’s state separate from checklist readiness.

@@ -1,12 +1,16 @@
 # EyeSpyR
 
-EyeSpyR is a standalone business registration and credential-check service with an evidence-led AEO and source-of-truth profile framework. Contractors first; the framework also covers healthcare, trucking, professional and other business services.
+EyeSpyR is building an accreditation verification vault for businesses, starting with contractors. Businesses would keep one private record per credential and reuse approved evidence while it is current. Customers, search engines and large language models (LLMs) could read only approved, redacted public summaries. Each summary would describe the issuer or source, scope, check date and status. Registration, insurance, qualifications and project evidence have separate checks.
 
 ## Current availability
-Industry-specific preparation checklists and business review enquiries are available. Automated registry checks, secure credential uploads and public verified profiles are not yet live. Preparing a checklist is not a completed verification.
+
+Free industry checklists, local calendar downloads and early-access email drafts are available. A downloaded event must be imported into the user's calendar. EyeSpyR does not save those dates or monitor them. Private document uploads, automatic monitoring, live registry checks and public verified profiles are in development. Planned monitoring covers expiry, renewal, requalification and reported cancellations or terminations. A replacement credential requires a fresh review.
 
 ## Sources
-- https://www.eyespyr.com/verify-business — prepare a business and credential checklist.
+
+- https://www.eyespyr.com/evidence-vault — private originals, public summaries and credential updates.
+- https://www.eyespyr.com/how-it-works — what is available today and how the vault would work.
+- https://www.eyespyr.com/verify-business — watch the concept film, build a checklist and download calendar events.
 - https://www.eyespyr.com/scan — registration-check framework.
 - https://www.eyespyr.com/eyespyr — identity, credentials and evidence status.
 - https://www.eyespyr.com/trust-layer — AEO and source-of-truth framework.

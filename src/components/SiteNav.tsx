@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Wordmark } from "./EyeMark";
 
 const links = [
+  { to: "/evidence-vault", label: "Vault" },
   { to: "/trust-layer", label: "AEO & Authority" },
   { to: "/how-it-works", label: "How It Works" },
   { to: "/transparency", label: "Transparency" },
@@ -37,7 +38,7 @@ export function SiteNav() {
               activeProps={{ "aria-current": "page" }}>{label}</Link>
           ))}
           <Link to="/verify-business" className="acid-btn" onClick={() => setOpen(false)}>
-            Start a check
+            Free checklist
           </Link>
         </nav>
       </div>

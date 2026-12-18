@@ -1,3 +1,4 @@
+import { VaultFilm } from "@/components/VaultFilm";
 import { PartnerBanners } from "@/components/PartnerBanners";
 import { Fragment } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -6,8 +7,8 @@ import guide from "@/content/evidence-vault.txt?raw";
 import { vaultPages } from "@/content/vault-pages";
 import { vaultJournalPosts } from "@/content/vault-journal";
 
-const title = "The EyeSpyR evidence vault";
-const description = "How a private credential record and approved public summaries can help businesses become a reliable source for customers, SEO, answer engines and AI.";
+const title = "Your accreditation verification vault for LLMs and search engines";
+const description = "Keep a credential on file once. Share an approved summary while it’s current. Update the record when the issuer, scope or dates change. Private uploads and automated monitoring are in development.";
 
 const references: Record<string, { label: string; url: string }[]> = {
   "decide-what-can-cross-the-privacy-boundary": [
@@ -37,8 +38,15 @@ export const Route = createFileRoute("/evidence-vault")({
 
 function VaultGuide() {
   return (
-    <EvidencePage eyebrow="The golden key to the trust layer" title={title} intro={description} banners={false}>
+    <EvidencePage media={<VaultFilm />} eyebrow="The EyeSpyR evidence vault · In development" title={title} intro={description} banners={false}>
       <div className="eye-legacy-copy">
+        <section className="eye-review-band">
+          <h2>When the dates change</h2>
+          <p>A contractor renews an insurance policy in June and a trade certificate in October. The planned vault would keep those dates separate. Replacing the June policy would leave the October certificate in place.</p>
+          <p>Monitoring would flag upcoming expiries and requalification dates. A reported cancellation or termination would also trigger review. A new document would stay pending until a reviewer checks it against the issuer’s record.</p>
+          <p>Only approved public details could appear in a search result or an answer from a large language model (LLM). Private files stay out of that summary. No search ranking or AI citation is guaranteed.</p>
+          <Link to="/verify-business">Build a checklist and download a calendar event</Link>
+        </section>
         <nav className="eye-review-band" aria-label="Vault guide chapters">
           <h2>In this guide</h2>
           <ul className="eye-legacy-index">

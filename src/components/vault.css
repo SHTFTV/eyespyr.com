@@ -1,0 +1,97 @@
+.vault-intro {
+  background: radial-gradient(ellipse at 74% 42%, #16332873, transparent 57%);
+  border-bottom: 1px solid var(--border);
+}
+.vault-stage, .vault-steps {
+  width: 100%;
+  max-width: var(--page-width);
+  padding-inline: var(--gutter);
+  margin-inline: auto;
+  display: grid;
+  gap: clamp(2rem, 4vw, 4rem);
+}
+.vault-stage {
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  align-items: center;
+  padding-block: clamp(2.5rem, 5vw, 5rem);
+}
+.vault-stage h1 {
+  margin: 1rem 0 1.35rem;
+  font: 700 clamp(2.45rem, 4.1vw, 3.95rem)/1.035 var(--font-display);
+  letter-spacing: -.06em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.vault-stage h1 em { color: var(--acid); font-style: normal; }
+.vault-stage .eye-intro strong, .eye-hero-copy .eye-intro strong { color: var(--foreground); font-weight: 650; }
+.vault-stage .eye-availability { font-size: .9rem; }
+.vault-stage .eye-actions { margin-top: 1.45rem; }
+.vault-film {
+  overflow: hidden;
+  min-width: 0;
+  width: 100%;
+  border-radius: .85rem;
+  background: var(--surface);
+  border: 1px solid #405248;
+  box-shadow: 0 1.4rem 4rem #0004;
+}
+.vault-film video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #071511;
+  object-fit: contain;
+}
+.vault-film video:focus-visible { outline: 3px solid var(--acid); outline-offset: -4px; }
+.vault-film figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .3rem .65rem;
+  flex-wrap: wrap;
+  padding: .85rem 1.05rem;
+  font-size: .82rem;
+  line-height: 1.4;
+  color: var(--muted-foreground);
+}
+.vault-film figcaption strong { color: var(--foreground); font-weight: 600; }
+.vault-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-block: clamp(2.4rem, 4vw, 4rem); }
+.vault-steps svg { color: var(--acid); width: 1.7rem; height: 1.7rem; stroke-width: 1.65; }
+.vault-steps h2 { font-size: clamp(1.15rem, 1.5vw, 1.35rem); line-height: 1.25; margin: .95rem 0 .6rem; font-weight: 650; letter-spacing: -.03em; }
+.vault-steps p { color: var(--muted-foreground); line-height: 1.65; }
+#free-checklist, #evidence-vault { scroll-margin-top: 6.25rem; }
+.eye-aeo.vault-overview { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
+.vault-overview > div > p + p { margin-block: .9rem; }
+.vault-assessment { display: flex; justify-content: center; padding: 2rem var(--gutter) 0; }
+.vault-assessment .eye-five-float { position: static; margin: 0; width: min(100%, 22rem); }
+.vault-assessment .eye-five-float .eye-beta-dismiss { display: none; }
+.vault-assessment .eye-five-float__heading { padding-right: 0; }
+.vault-assessment .eye-five-float a { margin-right: .8rem; }
+.eye-page-hero:has(.vault-film) { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
+.eye-page-hero:has(.vault-film) h1 { font-size: clamp(2rem, 3.85vw, 3.85rem); overflow-wrap: anywhere; }
+@media (max-width: 72rem) {
+  .eye-nav-inner { gap: 1rem; }
+  .eye-site-nav nav { gap: .85rem; }
+  .eye-site-nav nav a { font-size: .825rem; }
+}
+@media (max-width: 55rem) {
+  .vault-stage, .eye-aeo.vault-overview, .eye-page-hero:has(.vault-film) { grid-template-columns: minmax(0, 1fr); }
+  .vault-stage { gap: 1.5rem; padding-block: 2rem; }
+  .vault-stage h1 { font-size: clamp(2rem, 7.9vw, 3.35rem); }
+  .vault-stage .eye-kicker { font-size: .7rem; letter-spacing: .07em; }
+  .vault-steps { gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
+  .vault-steps > div { display: grid; grid-template-columns: 1.7rem 1fr; column-gap: .9rem; }
+  .vault-steps h2 { margin: .1rem 0 .45rem; }
+  .vault-steps p { grid-column: 2; }
+  .vault-film figcaption { padding: .72rem .8rem; font-size: .77rem; }
+}
+@media (max-width: 30rem) {
+  .vault-stage .eye-actions { gap: .6rem; }
+  .vault-stage .eye-actions a { padding-inline: .72rem; font-size: .87rem; }
+  .vault-stage .eye-intro { font-size: 1rem; }
+  .vault-stage .eye-availability { font-size: .83rem; }
+  .vault-stage .eye-actions { margin-top: 1rem; }
+  #free-checklist fieldset { min-width: 0; padding-inline: 1rem; }
+  #free-checklist :is(input,select,textarea) { min-width: 0; max-width: 100%; }
+}

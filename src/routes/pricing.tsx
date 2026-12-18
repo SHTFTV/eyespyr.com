@@ -12,8 +12,8 @@ export const Route = createFileRoute("/pricing")({
 function Pricing() {
   return (
     <EvidencePage eyebrow="EyeSpyR access" title={title} intro={description} cards={[
-      ["Available now", "Choose your industry and prepare an evidence checklist at no charge."],
-      ["Planned beta", "Ask about the $10 beta and tell us which business records or project claims you want to organise. Checkout is in preparation."],
+      ["Available now", "Build a free industry checklist and download calendar events to review expiring credentials."],
+      ["Planned beta", "Tell us which accreditations, certificates and renewal dates you want the vault to track. Private uploads, automatic monitoring and checkout are in development."],
       ["Evidence determines verification", "Payment does not verify a business or activate a badge. Any TALC.tv project production or IAM marketing work is considered separately and requires its own approval and scope."],
     ]}>
       <div className="eye-page-next"><Link to="/beta-interest">Ask about the $10 beta ↗</Link></div>

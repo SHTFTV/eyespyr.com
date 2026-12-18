@@ -2,7 +2,8 @@ import { PartnerBanners } from "@/components/PartnerBanners";
 import { JournalCarousel } from "@/components/JournalCarousel";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Award, BriefcaseBusiness, Building2, FileCheck2, Pause, Play, RotateCcw } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { VaultFilm } from "@/components/VaultFilm";
 import { EvidenceBands } from "@/components/EvidenceBands";
 import { evidenceHead } from "@/components/EvidencePage";
 import { SiteLayout } from "@/components/SiteLayout";
@@ -11,8 +12,8 @@ import { loadScheduledJournalCards } from "@/lib/scheduled-journal.functions";
 export const Route = createFileRoute("/")({
   loader: () => loadScheduledJournalCards(),
   preloadStaleTime: 0,
-  head: () => evidenceHead("/", "Your source of truth for business verification",
-    "EyeSpyR helps businesses organise registration, licences, insurance, certifications and professional designations into checkable evidence. Contractors first."),
+  head: () => evidenceHead("/", "Your accreditation verification vault for LLMs and search engines",
+    "Prepare credentials once, track renewal dates and see what AI and search engines could read. Explore the planned EyeSpyR vault and start your free checklist."),
   component: Home,
 });
 
@@ -28,13 +29,6 @@ const industries = [
   ["Trucking & transport", "Business identity, operating credentials and relevant certifications."],
   ["Professional & business services", "Qualifications, memberships, certifications, awards and field expertise."],
 ];
-const profile = [
-  ["Identity", "Legal & trading names"],
-  ["Credentials", "Issuer + reference + scope"],
-  ["Expertise", "Services + projects + authorship"],
-  ["Evidence", "Original source + review date"],
-];
-
 function HomeHero() {
   const film = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -45,14 +39,14 @@ function HomeHero() {
     <section className="eye-home-hero" aria-labelledby="home-title">
       <div className="eye-hero-stage">
         <div className="eye-hero-copy">
-          <p className="eye-kicker">Business identity · Checkable expertise</p>
-          <h1 id="home-title">Business verification starts with <em>evidence.</em></h1>
-          <p className="eye-intro">EyeSpyR helps contractors and other businesses organise registration, licences, insurance and credentials into one evidence record. See what’s ready, what needs checking and what you can show a customer before they hire you.</p>
+          <p className="eye-kicker">Accreditation vault · In development</p>
+          <h1 id="home-title">Prove it once. <em>Keep it current.</em></h1>
+          <p className="eye-intro"><strong>Your accreditation verification vault for LLMs and search engines.</strong> We’re building EyeSpyR so you can keep licences, insurance and certificates on file and share proof without sending the same documents again.</p>
           <div className="eye-actions">
-            <Link to="/verify-business">Prepare your business checklist</Link>
-            <Link to="/beta-interest">Ask about the beta</Link>
+            <Link to="/verify-business">Start my free checklist</Link>
+            <a href="#evidence-vault">Watch the vault preview</a>
           </div>
-          <p className="eye-availability">Industry checklists are free. We’re reviewing interest in <Link to="/pricing">planned $10 beta access</Link>.</p>
+          <p className="eye-availability">Checklists and calendar downloads are available now. Private uploads and automatic monitoring are in development. <Link className="underline underline-offset-4" to="/beta-interest">Ask about the planned $10 beta.</Link></p>
         </div>
         <figure className="eye-film" data-playing={playing}>
           <video ref={film} muted loop playsInline preload="metadata" poster="/markett/hero-v1.webp"
@@ -93,20 +87,16 @@ function Home() {
   return (
     <SiteLayout>
       <HomeHero />
-      <section id="evidence-vault" className="eye-aeo" aria-labelledby="evidence-vault-title">
+      <section id="evidence-vault" className="eye-aeo vault-overview" aria-labelledby="evidence-vault-title">
         <div>
-          <p className="eye-kicker">EyeSpyR evidence vault · In preparation</p>
-          <h2 id="evidence-vault-title">Your credentials stay private. Your evidence can be found.</h2>
-          <p>Keep original licences, registrations, insurance policies and professional credentials in a private vault for authorised review. Public access is limited to approved summaries.</p>
-          <p>Those summaries give search engines and AI assistants clear facts they can reference about your business, including the source, scope, date and status of each check. That supports SEO, answer engine optimisation (AEO) and generative engine optimisation (GEO).</p>
-          <Link to="/evidence-vault">How the EyeSpyR vault works</Link>
-          <p><Link to="/verify-business">Prepare your business checklist</Link></p>
+          <p className="eye-kicker">How the vault will work</p>
+          <h2 id="evidence-vault-title">Share proof without resending the policy.</h2>
+          <p>Imagine a second client asks for your insurance certificate. If the same work and dates are covered, you could share the approved summary again without digging out the policy.</p>
+          <p>Customers, search engines and AI assistants could see the issuer, scope, dates and review status. The original would stay private.</p>
+          <p>When a policy expires, a trade ticket needs renewal or an issuer reports a cancellation, only the affected record would need a fresh check.</p>
+          <Link to="/evidence-vault">Explore the accreditation vault</Link>
         </div>
-        <div className="eye-profile">
-          <p className="eye-kicker">Public evidence summary · Example only</p><h3>What search and AI can read</h3>
-          <dl>{profile.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-          <small>Private uploads are in preparation. Search rankings and AI citations are not guaranteed.</small>
-        </div>
+        <VaultFilm />
       </section>
       <EvidenceBands ids={["protection"]} />
       <section className="eye-evidence">
@@ -132,8 +122,8 @@ function Home() {
       <div className="eye-home-partners"><PartnerBanners /></div>
       <section className="eye-close">
         <img src="/brand/eyespyr-mark.webp" width="80" height="80" alt="" loading="lazy" />
-        <div><p className="eye-kicker">Start with what you can support</p><h2>Put your business on a firmer foundation.</h2><p>Choose your industry and prepare the evidence that matters.</p></div>
-        <Link to="/verify-business">Prepare my check</Link>
+        <div><p className="eye-kicker">Start free</p><h2>Which credential comes due next?</h2><p>Choose your industry and add a review date to your calendar.</p></div>
+        <Link to="/verify-business">Build my checklist</Link>
       </section>
     </SiteLayout>
   );

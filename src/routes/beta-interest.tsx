@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { evidenceHead } from "@/components/EvidencePage";
 import { SiteLayout } from "@/components/SiteLayout";
 
-const title = "Ask about the EyeSpyR beta";
+const title = "Ask about the EyeSpyR vault beta";
 const description =
   "Introduce a real business and share one example of recent work for manual review. EyeSpyR is inviting a small group of businesses to discuss the beta.";
 const email = "partnerships@industryarmymarketing.com";
@@ -33,7 +33,7 @@ function BetaInterest() {
           <p className="eye-kicker">Selective beta · Manual review</p>
           <h1>{title}</h1>
           <p>
-            We’re talking with a small group of operating businesses that have real work to show.
+            Which credential do customers keep asking for? We’re building a vault to keep it on file and flag when it needs another check.
             Tell us about your company and share one example that you have permission to discuss.
           </p>
           <div className="eye-actions">
